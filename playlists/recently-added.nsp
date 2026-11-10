@@ -1,0 +1,6 @@
+{
+  "name": "Recently Added",
+  "comment": "Albums added in the last 30 days (new Bandcamp purchases land here)",
+  "all": [{ "inTheLast": { "albumdateadded": 30 } }],
+  "sort": "-albumdateadded,album,discnumber,tracknumber"
+}

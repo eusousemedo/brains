@@ -1,0 +1,31 @@
+# Personal music stack: Navidrome (library + player) and BandcampSync (downloads your purchases).
+# Copy .env.example to .env, set the paths, then: docker compose up -d
+services:
+  navidrome:
+    image: navidrome/navidrome:latest
+    container_name: navidrome
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${NAVIDROME_PORT:-4533}:4533"
+    restart: unless-stopped
+    environment:
+      ND_SCANNER_SCHEDULE: "@every 1h"     # also watches the folder for changes
+      ND_ENABLESHARING: "true"             # share links for albums and playlists
+      TZ: "${TZ:-UTC}"
+    volumes:
+      - "./data/navidrome:/data"
+      - "${MUSIC_DIR:?set MUSIC_DIR in .env}:/music:ro"
+
+  bandcampsync:
+    image: ghcr.io/meeb/bandcampsync:v0.9.0
+    container_name: bandcampsync
+    restart: unless-stopped
+    environment:
+      TZ: "${TZ:-UTC}"
+      PUID: "${PUID:-1000}"
+      PGID: "${PGID:-1000}"
+      RUN_DAILY_AT: "${BANDCAMP_SYNC_HOUR:-3}"
+      FORMAT: "${BANDCAMP_FORMAT:-flac}"
+    volumes:
+      - "./config/bandcampsync:/config"           # put cookies.txt here
+      - "${MUSIC_DIR:?set MUSIC_DIR in .env}/Bandcamp:/downloads"

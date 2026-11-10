@@ -1,0 +1,7 @@
+{
+  "name": "Favorites",
+  "comment": "Every track you starred, newest first",
+  "all": [{ "is": { "loved": true } }],
+  "sort": "-dateloved",
+  "limit": 1000
+}

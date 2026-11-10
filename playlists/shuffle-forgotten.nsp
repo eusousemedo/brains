@@ -1,0 +1,23 @@
+{
+  "name": "Rediscover",
+  "comment": "50 random tracks not played in 90 days (or never); reshuffles daily",
+  "all": [
+    {
+      "any": [
+        {
+          "notInTheLast": {
+            "lastPlayed": 90
+          }
+        },
+        {
+          "is": {
+            "playcount": 0
+          }
+        }
+      ]
+    }
+  ],
+  "sort": "random",
+  "limit": 50,
+  "refreshDelay": "1d"
+}

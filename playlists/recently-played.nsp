@@ -1,0 +1,7 @@
+{
+  "name": "Recently Played",
+  "comment": "History: tracks played in the last 30 days, newest first",
+  "all": [{ "inTheLast": { "lastPlayed": 30 } }],
+  "sort": "-lastplayed",
+  "limit": 200
+}

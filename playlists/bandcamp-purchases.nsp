@@ -1,0 +1,6 @@
+{
+  "name": "Bandcamp Purchases",
+  "comment": "Everything downloaded from your Bandcamp collection",
+  "all": [{ "startsWith": { "filepath": "Bandcamp/" } }],
+  "sort": "-albumdateadded,album,discnumber,tracknumber"
+}

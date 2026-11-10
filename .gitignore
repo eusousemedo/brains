@@ -1,0 +1,7 @@
+.env
+data/
+music/
+config/bandcampsync/*
+!config/bandcampsync/.gitkeep
+__pycache__/
+*.part

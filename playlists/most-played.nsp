@@ -1,0 +1,7 @@
+{
+  "name": "Most Played",
+  "comment": "Your all-time most played tracks",
+  "all": [{ "gt": { "playcount": 0 } }],
+  "sort": "-playcount,-lastplayed",
+  "limit": 100
+}
