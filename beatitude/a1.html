@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Beatriz Pereira, A1 A partitura</title>
+<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira, laid out as a dance notation score. Projects sit left and right of a vertical staff: her own creations on one side, work danced for others on the other. Black, white and blue; timeline, partitura.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+:root{color-scheme:light;--azul:#0033ff;--pauta:min(17vw,250px);--m:clamp(16px,3vw,48px)}
+body{background:#fff;color:#000;font:17px/1.5 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+a{text-underline-offset:4px}
+#topo{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:0 var(--m);pointer-events:none;font-weight:600}
+#topo>*{pointer-events:auto}
+#topo a,#topo button{display:inline-flex;align-items:center;min-height:52px;padding:0 10px;text-decoration:none;background:#fff}
+#topo a:hover,#topo button:hover{color:var(--azul)}
+#topo>a{margin-left:-10px;font-weight:800}
+#topo nav{display:flex;margin-right:-10px}
+
+/* A pauta: três linhas verticais, como na notação Laban */
+.partitura{position:relative}
+.partitura::before{content:"";position:absolute;z-index:1;inset:0 auto 0 50%;width:var(--pauta);transform:translateX(-50%);pointer-events:none;
+ background:linear-gradient(#000,#000) 0 0/3px 100% no-repeat,linear-gradient(#000,#000) 50% 0/3px 100% no-repeat,linear-gradient(#000,#000) 100% 0/3px 100% no-repeat}
+#abre{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) var(--pauta) minmax(0,1fr);align-items:end}
+#abre figure{height:100vh;height:100svh;overflow:hidden}
+#abre img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#abre .diz{grid-column:3;padding:90px var(--m) 56px clamp(16px,2.6vw,40px)}
+h1{font-size:clamp(46px,7.6vw,128px);margin-bottom:.35em}
+#abre p{max-width:36ch}
+#abre .ler{display:inline-block;margin-top:22px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-align:left}
+.ler:hover{color:var(--azul)}
+.lados{display:grid;grid-template-columns:minmax(0,1fr) var(--pauta) minmax(0,1fr);border-block:3px solid #000;position:relative}
+.lados p{padding:22px var(--m)}
+.lados p:first-child{text-align:right}
+.lados p:last-child{grid-column:3}
+.lados p{max-width:none}
+.lados b{display:block;font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.lados span{display:inline-block;max-width:44ch}
+
+.ano{position:relative;z-index:2;display:grid;grid-template-columns:1fr var(--pauta) 1fr;align-items:center;margin:clamp(50px,8vh,100px) 0 0}
+.ano::before{content:"";grid-column:2;height:3px;background:#000}
+.ano h2{grid-column:2;grid-row:1;justify-self:center;background:#fff;padding:6px 12px;font-size:clamp(28px,3.4vw,52px)}
+
+.nota{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) var(--pauta) minmax(0,1fr);margin-top:clamp(28px,5vh,60px);text-decoration:none;align-items:stretch}
+.nota+.nota.troca{margin-top:clamp(-150px,-14vh,-60px)}
+.nota .corpo{grid-row:1;padding:0 var(--m) 0 clamp(16px,2.6vw,40px)}
+.nota svg{grid-row:1;grid-column:2;width:50%;height:100%;min-height:90px;overflow:visible;padding:0 7px}
+.nota.dir .corpo{grid-column:3}.nota.dir svg{justify-self:end}
+.nota.esq .corpo{grid-column:1;text-align:right;padding:0 clamp(16px,2.6vw,40px) 0 var(--m)}.nota.esq svg{justify-self:start}
+.nota.esq img,.nota.esq video{margin-left:auto}
+.nota .im{display:block;width:auto;max-width:100%;max-height:min(66vh,560px)}
+.nota h3{font-size:clamp(23px,2.5vw,40px);margin:14px 0 6px;line-height:1.02}
+.nota .im+h3{margin-top:14px}.nota .corpo>h3:first-child{margin-top:0}
+.nota svg .f{fill:#000;stroke:#000;stroke-width:3;vector-effect:non-scaling-stroke;transition:fill .15s}
+.nota svg .r{fill:#fff}
+.nota:hover svg .f,.nota:focus-visible svg .f{fill:var(--azul);stroke:var(--azul)}
+.nota:hover h3,.nota:focus-visible h3{color:var(--azul)}
+.fim{position:relative;z-index:2;height:12px;width:var(--pauta);margin:clamp(50px,8vh,100px) auto 0;border-block:3px solid #000;background:#fff}
+
+.bloco{padding:clamp(60px,10vh,120px) var(--m)}
+.bloco>h2,.folha h2{font-size:clamp(38px,6vw,96px);margin-bottom:.4em}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.series a{text-decoration:none}.series a:hover h3{color:var(--azul)}
+.series img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.series h3{font-size:clamp(20px,1.9vw,28px);margin:12px 0 4px;line-height:1.05}
+#rodape{background:var(--azul);color:#fff;padding:clamp(60px,12vh,130px) var(--m) 40px}
+#rodape h2{font-size:clamp(38px,6vw,96px);margin-bottom:.4em}
+#rodape p{font-size:clamp(19px,2.2vw,32px);line-height:1.35;overflow-wrap:anywhere}
+
+/* Uma nota aberta: a pauta encosta à esquerda e serve de navegação */
+.folha{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:100vh}
+.mini{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:3px;padding:60px 14px 16px;
+ background:linear-gradient(#000,#000) 14px 0/2px 100% no-repeat,linear-gradient(#000,#000) 50% 0/2px 100% no-repeat,linear-gradient(#000,#000) calc(100% - 14px) 0/2px 100% no-repeat}
+.mini a{flex:1;width:50%;max-height:46px;padding:0 4px;min-height:14px}
+.mini a.dir{align-self:flex-end}
+.mini a::before{content:"";display:block;height:100%;background:#000}
+.mini a:hover::before{background:#7f99ff}.mini a[aria-current]::before{background:var(--azul)}
+.dentro{padding:clamp(80px,13vh,140px) var(--m) 60px clamp(10px,3vw,48px)}
+.folha h1{font-size:clamp(38px,min(8vw,13vh),136px);margin-bottom:.3em;outline:0;overflow-wrap:break-word}
+.meta{font-size:clamp(18px,1.6vw,23px);margin-bottom:34px}
+.duas{display:grid;grid-template-columns:minmax(0,62ch) minmax(0,38ch);gap:28px clamp(28px,6vw,110px);margin-bottom:46px}
+.duas .texto{font-size:18px}
+.passa{display:flex;justify-content:space-between;gap:20px;border-top:3px solid #000;margin-top:50px;padding-top:16px}
+.passa a{text-decoration:none;font-weight:800;font-size:clamp(18px,2.2vw,32px);line-height:1.1;letter-spacing:-.02em;max-width:46%}
+.passa a:last-child{text-align:right}.passa a:hover{color:var(--azul)}
+.passa small{display:block;font-size:16px;font-weight:400;letter-spacing:0;margin-bottom:4px}
+
+@media(max-width:760px){
+ :root{--pauta:64px}
+ #topo a,#topo button{padding:0 7px;font-size:15px}
+ #topo>a{margin-left:-7px}#topo nav{margin-right:-7px}
+ .partitura::before{left:var(--m);transform:none}
+ #abre{grid-template-columns:var(--pauta) minmax(0,1fr);padding-left:var(--m);align-content:end;grid-template-rows:minmax(0,1fr) auto}
+ #abre figure{grid-column:2;height:52svh;align-self:start}
+ #abre .diz{grid-column:2;padding:20px var(--m) 28px 14px}
+ h1{font-size:13.5vw}
+ .lados{display:block;padding-left:calc(var(--pauta) + var(--m));border:0}
+ .lados p,.lados p:first-child{text-align:left;padding:14px var(--m) 14px 14px}
+ .ano{margin-left:var(--m);grid-template-columns:var(--pauta) 1fr}.ano::before{grid-column:1}
+ .ano h2{grid-column:2;justify-self:start;padding:0 14px;font-size:34px}
+ .nota,.nota+.nota.troca{margin-top:38px;margin-left:var(--m);grid-template-columns:var(--pauta) minmax(0,1fr)}
+ .nota svg{grid-column:1;padding:0 4px}
+ .nota.dir .corpo,.nota.esq .corpo{grid-column:2;text-align:left;padding:0 var(--m) 0 14px}
+ .nota.esq img,.nota.esq video{margin-left:0}
+ .nota .im{max-height:none;width:100%}
+ .fim{margin-left:var(--m)}
+ .series{grid-template-columns:1fr 1fr}
+ .folha{grid-template-columns:44px minmax(0,1fr)}
+ .mini{padding:60px 6px 12px;background-position:6px 0,50% 0,calc(100% - 6px) 0}.mini a{padding:0 2px}
+ .duas{grid-template-columns:minmax(0,1fr)}
+}
+</style></head><body>
+<header id="topo"></header>
+<main id="m"></main>
+<script src="conteudo.js"></script><script src="comum.js"></script>
+<script>
+{
+const m = document.getElementById("m"), topo = document.getElementById("topo");
+const palco = projetos.filter(p => p.grupo !== "fotografia"), series = projetos.filter(p => p.grupo === "fotografia");
+const lado = p => p.grupo === "criacao" ? "dir" : "esq";
+/* Formas da notação Laban: retângulo (no lugar), e retângulos cortados (em direção). A forma muda com o tipo de peça. */
+function sinal(p) {
+  const n = projetos.indexOf(p) % 4, e = lado(p) === "esq";
+  const d = ["M0 0H100V100H0Z", e ? "M0 22L100 0V100H0Z" : "M0 0L100 22V100H0Z", e ? "M0 50L100 0V100Z" : "M100 50L0 0V100Z", e ? "M0 0H45V30H100V100H0Z" : "M55 0H100V100H0V30H55Z"][n];
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="f${p.media?.length ? "" : " r"}" d="${d}"/></svg>`;
+}
+function cabeca() {
+  topo.innerHTML = `${rota() ? `<a href="#">${PESSOA.nome}</a>` : "<span></span>"}<nav><a href="#sobre">${t(U.sobre)}</a><a href="#contacto">${t(U.contacto)}</a><button data-lingua>${t(U.outra)}</button></nav>`;
+}
+function inicio() {
+  let ano = 0, antes = "";
+  const notas = palco.map(p => {
+    let h = "";
+    if (p.ano !== ano) { h = `<div class="ano"><h2>${p.ano}</h2></div>`; antes = ""; ano = p.ano; }
+    const c = capa(p), v = curto(p);
+    h += `<a class="nota ${lado(p)}${antes && antes !== lado(p) ? " troca" : ""}" href="#${p.id}">${sinal(p)}<div class="corpo">${v ? v.replace('class="curto"', 'class="im curto"') : c ? img(c, "g", "", 'class="im" loading="lazy"') : ""}<h3>${p.titulo}</h3><p>${legenda(p)}</p></div></a>`;
+    antes = lado(p);
+    return h;
+  }).join("");
+  const l = lingua === "pt";
+  m.innerHTML = `<div class="partitura"><section id="abre"><figure>${img("equinox-3", "g", l ? "Beatriz Pereira a dançar, com a saia em movimento" : "Beatriz Pereira dancing, her skirt in motion")}</figure>
+  <div class="diz"><h1 tabindex="-1">Beatriz Pereira</h1><p>${l ? "Bailarina e coreógrafa. Este percurso está escrito como uma partitura de dança, que se lê de baixo para cima: em baixo o primeiro trabalho, em cima o mais recente." : "Dancer and choreographer. This body of work is written as a dance score, which reads from the bottom up: the first piece at the bottom, the latest at the top."}</p><button class="ler">${l ? "Ler desde o início" : "Read from the beginning"}</button></div></section>
+  <section class="lados"><p><b>${l ? "Dança" : "Dance"}</b><span>${l ? "À esquerda da linha, o trabalho como intérprete." : "Left of the line, work as a performer."}</span></p><p><b>${l ? "Criação" : "Creation"}</b><span>${l ? "À direita, as peças de criação própria." : "Right of the line, self-authored pieces."}</span></p></section>
+  ${notas}<div class="fim" id="fim"></div></div>
+  <section class="bloco"><h2>${t(U.fotografia)}</h2><div class="series">${series.map(p => `<a href="#${p.id}">${img(capa(p), "g", "", 'loading="lazy"')}<h3>${p.titulo}</h3><p>${[p.com, p.ano].filter(Boolean).join(", ")}</p></a>`).join("")}</div></section>
+  <section class="bloco" style="padding-top:0"><h2>${t(U.arquivo)}</h2><div class="galeria" style="--alt:clamp(140px,24vh,240px)">${ARQUIVO.map(a => `<button data-ver="arquivo:${a}" aria-label="${l ? "Ampliar fotografia do arquivo" : "Enlarge archive photograph"}">${img(a, "p", "", 'loading="lazy"')}</button>`).join("")}</div></section>
+  <footer id="rodape"><h2>${l ? "Vamos dançar?" : "Shall we dance?"}</h2><p>${email()}<br>${instagram()}</p></footer>`;
+  m.querySelector(".ler").onclick = () => document.getElementById("fim").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "end" });
+}
+const mini = id => `<nav class="mini" aria-label="${lingua === "pt" ? "Todos os projetos" : "All projects"}">${palco.map(p => `<a class="${lado(p)}" href="#${p.id}" title="${p.titulo}, ${p.ano}" aria-label="${p.titulo}"${p.id === id ? ' aria-current="page"' : ""}></a>`).join("")}</nav>`;
+function folha(id, h) { m.innerHTML = `<div class="folha">${mini(id)}<article class="dentro">${h}</article></div>`; }
+function projeto(p) {
+  const l = p.grupo === "fotografia" ? series : palco, a = vizinho(p, -1, l), s = vizinho(p, 1, l);
+  folha(p.id, `<h1 tabindex="-1">${p.titulo}</h1><div class="meta"><p>${[legenda(p), t(p.onde) || p.ano].filter(Boolean).join("<br>")}</p>${insta(p)}</div>
+  ${p.texto || p.ficha?.length ? `<div class="duas"><div class="texto">${paragrafos(p.texto)}</div>${ficha(p)}</div>` : ""}${galeria(p) || `<p>${t(U.embreve)}</p>`}
+  <nav class="passa"><a href="#${a.id}"><small>${t(U.anterior)}</small>${a.titulo}</a><a href="#${s.id}"><small>${t(U.seguinte)}</small>${s.titulo}</a></nav>`);
+}
+let onde = 0;
+function mostra() {
+  const r = rota(), p = porId(r); cabeca();
+  if (p) projeto(p);
+  else if (r === "sobre") folha("", `<h1 tabindex="-1">${t(U.sobre)}</h1><div class="duas"><div class="texto">${paragrafos(PESSOA.bio)}</div><figure>${img(PESSOA.retrato2, "g", PESSOA.nome)}</figure></div>`);
+  else if (r === "contacto") folha("", `<h1 tabindex="-1">${t(U.contacto)}</h1><p class="meta" style="font-size:clamp(20px,3vw,42px);line-height:1.4;overflow-wrap:anywhere">${email()}<br>${instagram()}</p><figure style="max-width:620px">${img(PESSOA.retrato, "g", PESSOA.nome)}</figure>`);
+  else { inicio(); scrollTo(0, onde); return; }
+  scrollTo(0, 0); m.querySelector("h1").focus({ preventScroll: true });
+}
+let atual = rota();
+document.addEventListener("click", e => { if (!atual && e.target.closest('a[href^="#"]')) onde = scrollY; }, true);
+addEventListener("hashchange", () => { if (atual && !rota() && document.activeElement?.closest("#topo")) onde = 0; atual = rota(); mostra(); });
+addEventListener("lingua", () => { const y = scrollY; mostra(); scrollTo(0, y); topo.querySelector("[data-lingua]").focus(); });
+mostra();
+}
+</script></body></html>

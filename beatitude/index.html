@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Beatitude, five versions</title>
+<meta name="claude:search" content="Comparison page for five versions of a portfolio site for the dancer and choreographer Beatriz Pereira: The score (A1), The floor (B1), The curtain (C1), The postcards (D1) and Dance can be (E1). Shows them side by side and opens each one working, at desktop or phone size. Design proposals, prototypes, versions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:17px/1.5 "Hanken Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+a,button{color:inherit;font:inherit}
+:focus-visible{outline:3px solid #0033ff;outline-offset:3px}
+#painel{max-width:1640px;margin:auto;padding:clamp(28px,5vh,60px) clamp(16px,3.4vw,56px) 70px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(40px,6vh,64px) clamp(20px,2.6vw,44px)}
+.abre{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 60px}
+h1{font-size:clamp(38px,5.6vw,92px);line-height:.95;font-weight:800;letter-spacing:-.04em;max-width:12ch;outline:0}
+.abre p{max-width:46ch}
+#painel a{grid-column:span 2;text-decoration:none;display:block}
+#painel a:nth-of-type(-n+2){grid-column:span 3}
+.vista{position:relative;container-type:inline-size}
+.vista img{display:block;width:100%;height:auto}
+.vista .tel{position:absolute;right:3%;bottom:-6%;width:19%;border:3px solid #000}
+h2{font-size:clamp(24px,2.1vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:20px 0 8px;padding-right:22%}
+#painel a p{max-width:52ch;padding-right:4%}
+#painel a:hover h2{color:#0033ff}
+#sala{position:fixed;inset:0;display:flex;flex-direction:column}
+#barra{flex:none;display:flex;justify-content:space-between;height:48px;padding:0 clamp(4px,1.4vw,20px);background:#0033ff;color:#fff;font-size:16px}
+#barra div{display:flex}
+#barra :is(a,button){display:inline-flex;align-items:center;gap:7px;height:48px;padding:0 12px;background:none;border:0;text-decoration:none;white-space:nowrap;cursor:pointer;font-weight:500}
+#barra :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+#barra :focus-visible{outline-color:#fff;outline-offset:-5px}
+#barra [aria-current],#barra [aria-pressed=true]{background:#fff;color:#0033ff;font-weight:600}
+#palco{position:relative;flex:1;overflow:hidden;background:#e3e6ee}
+#palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#palco.tel iframe{inset:auto;left:50%;top:50%;width:390px;height:800px;transform:translate(-50%,-50%) scale(var(--e,1));box-shadow:0 0 0 9px #000;border-radius:26px}
+@media(max-width:1250px){#abas a:not([aria-current]) .nome{display:none}}
+@media(max-width:900px){#painel a,#painel a:nth-of-type(-n+2){grid-column:1/-1}}
+@media(max-width:800px){#tamanho,#barra .nome{display:none!important}#barra a{padding:0 11px}}
+</style></head><body>
+<main id="painel"><div class="abre"><h1 id="titulo" tabindex="-1">Five versions for Beatitude</h1><p>The projects, photographs and videos are the same in all five, taken from the current site. What changes is how you enter, move around and look. Each opens as a working site, in Portuguese and English.</p></div></main>
+<div id="sala" hidden><nav id="barra" aria-label="Versions"><a href="#all">See all</a><div id="abas"></div><div id="tamanho"><button id="pc" aria-pressed="true">Computer</button><button id="tm" aria-pressed="false">Phone</button></div></nav><div id="palco"></div></div>
+<script>
+{
+const V = [
+ { id: 'a1', nome: 'The score', txt: 'Her years of work written in dance notation. Her own creations sit right of the staff, work danced for others sits left. Scroll through time, or read it from the bottom up, as dancers do.' },
+ { id: 'b1', nome: 'The floor', txt: 'A studio floor seen from above, with each project taped down as a pile of photographs. Drag, zoom, or use the floor plan to get around.' },
+ { id: 'c1', nome: 'The curtain', txt: 'Every project is a fold of cloth. The folds widen under the pointer, and one opens to fill the stage.' },
+ { id: 'd1', nome: 'The postcards', txt: 'A greeting card for each project: photograph in front, text, credits and stamp on the back. Throw one aside to see the next.' },
+ { id: 'e1', nome: 'Dance can be…', txt: 'One unfinished sentence, and every project is an answer. The word stretches, and the colour and photograph change with it.' }];
+const $ = i => document.getElementById(i), palco = $('palco');
+$('painel').insertAdjacentHTML('beforeend', V.map(v => `<a href="#${v.id}"><div class="vista"><img src="img/${v.id}-pc.jpg" width="1440" height="900" alt="${v.nome} on a computer"><img class="tel" src="img/${v.id}-tel.jpg" width="390" height="780" alt="${v.nome} on a phone"></div><h2>${v.id.toUpperCase()} ${v.nome}</h2><p>${v.txt}</p></a>`).join(''));
+$('abas').innerHTML = V.map(v => `<a href="#${v.id}" aria-label="${v.id.toUpperCase()}, ${v.nome}"><b>${v.id.toUpperCase()}</b><span class="nome">${v.nome}</span></a>`).join('');
+function escala() { palco.style.setProperty('--e', Math.min(1, (palco.clientHeight - 40) / 800)); }
+function tamanho(tel) { palco.classList.toggle('tel', tel); $('tm').setAttribute('aria-pressed', tel); $('pc').setAttribute('aria-pressed', !tel); escala(); }
+function mostra() {
+ const v = V.find(v => '#' + v.id === location.hash), dentro = !$('sala').hidden;
+ $('painel').hidden = !!v; $('sala').hidden = !v; palco.replaceChildren();
+ if (!v) { if (dentro) $('titulo').focus({ preventScroll: true }); return; }
+ const f = document.createElement('iframe'); f.title = v.nome; f.src = v.id + '.html'; f.allow = 'fullscreen'; palco.append(f);
+ for (const a of $('abas').children) a.hash === '#' + v.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+ escala();
+}
+$('pc').onclick = () => tamanho(false); $('tm').onclick = () => tamanho(true);
+addEventListener('hashchange', mostra);
+addEventListener('resize', () => { if (innerWidth <= 800) tamanho(false); escala(); });
+/* Links to email and Instagram inside a version open through this page. */
+addEventListener('message', e => {
+ const h = e.data && e.data.ligacao;
+ if (![...palco.children].some(f => f.contentWindow === e.source) || typeof h !== 'string' || !/^(https:|mailto:)/.test(h)) return;
+ const a = document.createElement('a'); a.href = h; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+});
+mostra();
+}
+</script></body></html>

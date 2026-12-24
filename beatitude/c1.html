@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Beatriz Pereira, C1 A cortina</title>
+<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira as a stage curtain. Every project is a vertical fold of photograph; the folds widen under the pointer and open to fill the screen, with the rest of the curtain drawn to the sides. Deep red, fashion, accordion gallery.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+:root{color-scheme:dark;--pano:#5a0d18;--fundo:#3a0710;--claro:#fff;--rosa:#ffb9a8;--barra:112px}
+html,body{height:100%;overflow:hidden}
+body{background:var(--fundo);color:var(--claro);font:17px/1.55 Figtree,"Helvetica Neue",sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Bodoni MT",serif;font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 20;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+a{text-underline-offset:4px}
+#cortina{position:fixed;inset:0 0 var(--barra) 0;display:flex;overflow:hidden;background:var(--fundo)}
+.prega{position:relative;flex:1 1 0;min-width:0;overflow:hidden;text-decoration:none;background:var(--c);transition:flex-grow .55s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.prega img,.prega video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 40%)}
+/* a sombra de cada dobra */
+.prega::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0002 22%,#fff2 46%,#0001 68%,#000a);transition:opacity .5s}
+.prega.larga::after{opacity:.45}
+.prega .nome{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:120px 22px 24px;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .25s;width:max-content;min-width:100%;max-width:min(560px,86vw)}
+.prega.larga .nome{opacity:1}
+.nome h2{font-size:clamp(28px,3vw,50px);margin-bottom:8px}
+#cortina.fecha .prega{flex-grow:0}
+#cortina .prega.fora{flex-grow:0!important}
+#cortina.anima .prega{transition:flex-grow 1.5s cubic-bezier(.7,0,.15,1)}
+
+#barra{position:fixed;z-index:8;inset:auto 0 0 0;height:var(--barra);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,2.6vw,40px);background:var(--pano)}
+#barra h1{font-size:clamp(38px,5.2vw,78px);white-space:nowrap}
+#barra h1 a{text-decoration:none}
+#barra nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 4px}
+#barra nav a,#barra nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;font-weight:500}
+#barra nav :is(a,button):hover{color:var(--rosa)}
+#barra [aria-pressed=true],#barra [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+
+/* aberta: a cortina recolhe para os lados e o projeto fica no meio */
+#cortina.aberta .prega{flex:0 0 14px}
+#cortina.aberta .prega:hover,#cortina.aberta .prega:focus-visible{flex-basis:44px}
+#cortina.aberta .prega{transition:flex-basis .6s cubic-bezier(.3,.7,.2,1)}
+#cortina.aberta .prega.fora{flex-basis:0}
+#cortina.aberta .prega .nome{display:none}
+#cortina.aberta .prega.ela{display:none}
+#cena{flex:1 1 0;overflow:auto;overscroll-behavior:contain;background:var(--fundo);animation:abre .7s cubic-bezier(.5,0,.1,1)}
+@keyframes abre{from{clip-path:inset(0 46% 0 46%)}to{clip-path:inset(0)}}
+.capa{position:relative;height:100%;display:grid;align-items:end;overflow:hidden}
+.capa>img,.capa>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.capa .t{position:relative;padding:180px clamp(18px,4vw,64px) clamp(24px,4vh,48px);background:linear-gradient(#0000,#000b)}
+.capa.lisa{background:var(--c);color:var(--ct)}.capa.lisa .t{background:none}
+.capa h2{font-size:clamp(44px,min(8.4vw,17vh),150px);line-height:.92;outline:0;margin-bottom:.22em;overflow-wrap:break-word}
+.capa p{font-size:clamp(17px,1.5vw,22px)}
+.dentro{padding:clamp(40px,8vh,90px) clamp(18px,4vw,64px) 60px}
+.duas{display:grid;grid-template-columns:minmax(0,60ch) minmax(0,36ch);gap:36px clamp(30px,6vw,110px);margin-bottom:56px}
+.texto{font-size:18px}
+.texto p:first-child{font-family:"Bodoni Moda",Didot,serif;font-optical-sizing:none;font-variation-settings:"opsz" 14;font-size:clamp(22px,1.9vw,29px);line-height:1.35}
+.passa{display:flex;justify-content:space-between;gap:24px;margin-top:60px;font-family:"Bodoni Moda",Didot,serif;font-optical-sizing:none;font-variation-settings:"opsz" 20;font-size:clamp(22px,2.8vw,42px);line-height:1.1}
+.passa a{text-decoration:none;max-width:46%}.passa a:last-child{text-align:right;margin-left:auto}.passa a:hover{color:var(--rosa)}
+.passa small{display:block;font:500 16px/1.6 Figtree,sans-serif}
+.pagina{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100%}
+.pagina figure{position:sticky;top:0;height:calc(100vh - var(--barra));height:calc(100dvh - var(--barra))}
+.pagina figure img{width:100%;height:100%;object-fit:cover}
+.pagina h2{font-size:clamp(44px,7vw,112px);margin-bottom:.35em;outline:0}
+.pagina .texto{max-width:62ch}
+.pagina .grande{font-size:clamp(20px,2.4vw,36px);line-height:1.5;overflow-wrap:anywhere}
+
+@media(max-width:760px){
+ :root{--barra:116px}
+ #barra{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:0 14px}
+ #barra h1{font-size:36px}
+ #barra nav{justify-content:flex-start;flex-wrap:nowrap;margin-left:-8px;width:calc(100% + 16px);overflow-x:auto;scrollbar-width:none}
+ #barra nav a,#barra nav button{padding:0 6.5px;font-size:15px;flex:none}
+ #barra nav [data-lingua]{position:absolute;right:8px;top:16px}
+ #cortina:not(.aberta){flex-direction:column;overflow-y:auto}
+ #cortina:not(.aberta) .prega{flex:1 0 92px;transition:flex-basis .5s cubic-bezier(.3,.7,.2,1)}
+ #cortina:not(.aberta).fecha .prega,#cortina:not(.aberta) .prega.fora{flex:0 0 0}
+ #cortina:not(.aberta) .prega::after{background:linear-gradient(#0009,#0001 30%,#0000 50%,#000a);opacity:1}
+ #cortina:not(.aberta) .prega .nome{opacity:1;padding:30px 14px 10px;background:none;text-shadow:0 1px 8px #000;max-width:100%}
+ .nome h2{font-size:25px;margin-bottom:2px}.nome p{font-size:15px;line-height:1.3}
+ #cortina.aberta .prega{display:none}
+ .duas,.pagina{grid-template-columns:minmax(0,1fr)}
+ .pagina figure{position:static;height:56vh}
+}
+@media(prefers-reduced-motion:reduce){.prega,#cortina.anima .prega,#cortina.aberta .prega{transition:none}#cena{animation:none}}
+</style></head><body>
+<main id="cortina" class="fecha"></main>
+<header id="barra"></header>
+<script src="conteudo.js"></script><script src="comum.js"></script>
+<script>
+{
+const pano = document.getElementById("cortina"), barra = document.getElementById("barra");
+let filtro = "tudo", anterior = "";
+const visiveis = () => projetos.filter(p => filtro === "tudo" || p.grupo === filtro);
+const estreito = () => innerWidth <= 760;
+const prega = p => `<a class="prega${filtro !== "tudo" && p.grupo !== filtro ? " fora" : ""}" href="#${p.id}" data-id="${p.id}" style="--c:${cor(p)}" aria-label="${p.titulo}, ${p.ano}"${filtro !== "tudo" && p.grupo !== filtro ? ' tabindex="-1"' : ""}>${capa(p) ? img(capa(p), estreito() ? "p" : "g") : ""}<div class="nome"><h2>${p.titulo}</h2><p>${[p.com || t(p.tipo), p.ano].filter(Boolean).join(", ")}</p></div></a>`;
+function desenhaBarra() {
+  const r = rota();
+  barra.innerHTML = `<h1><a href="#">${PESSOA.nome}</a></h1><nav>${["tudo", "criacao", "danca", "fotografia"].map(k => `<button data-filtro="${k}" aria-pressed="${k === filtro && !r}">${t(U[k])}</button>`).join("")}<a href="#sobre"${r === "sobre" ? ' aria-current="page"' : ""}>${t(U.sobre)}</a><a href="#contacto"${r === "contacto" ? ' aria-current="page"' : ""}>${t(U.contacto)}</a><button data-lingua>${t(U.outra)}</button></nav>`;
+}
+function cortina() {
+  pano.className = ""; pano.innerHTML = projetos.map(prega).join("");
+}
+/* As dobras alargam-se à volta do ponteiro, como tecido. */
+function alarga(x) {
+  if (pano.classList.contains("aberta") || estreito()) return;
+  const v = [...pano.querySelectorAll(".prega:not(.fora)")], n = v.length, w = innerWidth / n; if (x == null) x = w / 2; let melhor = null, dm = 1e9;
+  v.forEach((e, i) => {
+    const d = Math.abs(x - (i + .5) * w) / w; e.style.flexGrow = 1 + Math.min(n * .45, 8) * Math.exp(-d * d * 1.3); if (d < dm) { dm = d; melhor = e; }
+  });
+  v.forEach(e => e.classList.toggle("larga", e === melhor));
+}
+pano.addEventListener("pointermove", e => { if (e.pointerType === "mouse") alarga(e.clientX); });
+pano.addEventListener("pointerleave", () => alarga(null));
+pano.addEventListener("focusin", e => { const p = e.target.closest(".prega"); if (!p || !p.matches(":focus-visible")) return; const v = [...pano.querySelectorAll(".prega:not(.fora)")]; alarga((v.indexOf(p) + .5) * innerWidth / v.length); });
+/* O clique abre a dobra que está larga, mesmo durante o movimento. */
+pano.addEventListener("click", e => { const p = e.target.closest(".prega"); if (!p || pano.classList.contains("aberta") || e.detail === 0 || estreito()) return; const l = pano.querySelector(".prega.larga"); if (l && l !== p) { e.preventDefault(); vai(l.dataset.id); } });
+
+function cena(html, i) {
+  const l = projetos.map(prega);
+  pano.className = "aberta";
+  pano.innerHTML = l.slice(0, i).join("") + `<section id="cena">${html}</section>` + l.slice(i).join("");
+  const id = rota(); pano.querySelector(`.prega[data-id="${id}"]`)?.classList.add("ela");
+  document.getElementById("cena").querySelector("h2").focus({ preventScroll: true });
+}
+function projeto(p) {
+  if (filtro !== "tudo" && p.grupo !== filtro) filtro = "tudo";
+  const l = visiveis(), i = l.indexOf(p), a = l[i - 1], s = l[i + 1], c = capa(p), v = curto(p);
+  cena(`<div class="capa${c ? "" : " lisa"}" style="--c:${cor(p)};--ct:${sobreCor(p)}">${v || (c ? img(c, "g", p.titulo) : "")}<div class="t"><h2 tabindex="-1">${p.titulo}</h2><p>${[legenda(p), t(p.onde) || p.ano].filter(Boolean).join("<br>")}</p></div></div>
+  <div class="dentro">${p.texto || p.ficha?.length || p.insta ? `<div class="duas"><div class="texto">${paragrafos(p.texto)}${insta(p)}</div>${ficha(p)}</div>` : ""}${galeria(p) || `<p>${t(U.embreve)}</p>`}
+  <nav class="passa">${a ? `<a href="#${a.id}"><small>${t(U.anterior)}</small>${a.titulo}</a>` : ""}${s ? `<a href="#${s.id}"><small>${t(U.seguinte)}</small>${s.titulo}</a>` : ""}</nav></div>`, projetos.indexOf(p));
+}
+function mostra(abre) {
+  const r = rota(), p = porId(r);
+  if (p) projeto(p);
+  else if (r === "sobre") cena(`<div class="pagina"><figure>${img("victorya-1", "g", PESSOA.nome)}</figure><div class="dentro"><h2 tabindex="-1">${t(U.sobre)}</h2><div class="texto">${paragrafos(PESSOA.bio)}</div></div></div>`, 0);
+  else if (r === "contacto") cena(`<div class="pagina"><figure>${img(PESSOA.retrato2, "g", PESSOA.nome)}</figure><div class="dentro"><h2 tabindex="-1">${t(U.contacto)}</h2><p class="grande">${email()}<br>${instagram()}</p></div></div>`, projetos.length);
+  else {
+    cortina();
+    if (anterior) pano.querySelector(`[data-id="${anterior}"]`)?.focus({ preventScroll: !estreito() });
+    if (abre && !calmo) { pano.classList.add("fecha", "anima"); [...pano.children].forEach((e, i) => { if (i < pano.children.length / 2) e.style.transitionDelay = (pano.children.length / 2 - i) * 18 + "ms"; }); requestAnimationFrame(() => requestAnimationFrame(() => { pano.classList.remove("fecha"); setTimeout(() => { pano.classList.remove("anima"); for (const e of pano.children) e.style.transitionDelay = ""; alarga(null); }, 1700); })); }
+    else alarga(null);
+  }
+  anterior = p ? r : ""; desenhaBarra();
+}
+barra.addEventListener("click", e => {
+  const b = e.target.closest("[data-filtro]"); if (!b) return;
+  filtro = b.dataset.filtro; anterior = "";
+  if (rota()) vai(""); else { for (const x of pano.querySelectorAll(".prega")) { const f = filtro !== "tudo" && porId(x.dataset.id).grupo !== filtro; x.classList.toggle("fora", f); x.style.flexGrow = ""; f ? x.setAttribute("tabindex", -1) : x.removeAttribute("tabindex"); } alarga(null); desenhaBarra(); }
+  barra.querySelector(`[data-filtro="${filtro}"]`).focus();
+});
+addEventListener("keydown", e => {
+  const p = porId(rota()); if (visor.open || e.target.tagName === "VIDEO") return;
+  if (e.key === "Escape" && rota()) vai("");
+  if (p && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const l = visiveis(), q = l[l.indexOf(p) + (e.key === "ArrowRight" ? 1 : -1)]; if (q) vai(q.id); }
+});
+addEventListener("hashchange", () => mostra());
+addEventListener("lingua", () => { mostra(); barra.querySelector("[data-lingua]").focus(); });
+mostra(true);
+}
+</script></body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Beatriz Pereira, D1 Os postais</title>
+<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira as a stack of postcards. Each project is a card with a photograph on the front and text, credits, stamp and postmark on the back; visitors throw cards aside, turn them over or pick one from the rack. Greeting card, deck, flip cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+:root{color-scheme:light;--ceu:#86bde8;--azul:#12305e;--vermelho:#d3222a;--estante:112px;--w:min(1000px,calc(100vw - 48px),calc((100vh - 300px)*1.5));--h:calc(var(--w)/1.5)}
+html,body{height:100%;overflow:hidden}
+body{background:var(--ceu);color:var(--azul);font:16px/1.5 "Rethink Sans","Avenir Next",sans-serif}
+h1,h2{font-weight:800;line-height:.96;letter-spacing:-.03em;text-wrap:balance}
+a{text-underline-offset:3px}
+#topo{position:fixed;z-index:6;inset:0 0 auto 0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,2.4vw,34px)}
+#topo a,#topo button{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;text-decoration:none;font-weight:600}
+#topo>a{font-weight:800;font-size:20px;letter-spacing:-.02em}
+#topo :is(a,button):hover{text-decoration:underline}
+#mesa{position:fixed;inset:60px 0 calc(var(--estante) + 66px) 0;display:grid;place-items:center;perspective:2200px}
+.postal{grid-area:1/1;position:relative;width:var(--w);height:var(--h);touch-action:pan-y;transform-style:preserve-3d;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.postal.pega{transition:none}
+.postal.topo{cursor:grab}.postal.pega{cursor:grabbing}
+.vira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,.1,.2,1)}
+.postal.verso .vira{transform:rotateY(180deg)}
+.lado{position:absolute;inset:0;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 2px #12305e55,0 16px 30px -14px #12305ea0;overflow:hidden}
+.tras{transform:rotateY(180deg)}
+.postal:not(.verso) .tras,.postal.verso .frente{pointer-events:none}
+.postal:not(.verso) .tras{visibility:hidden;transition:visibility 0s .4s}.postal.verso .frente{visibility:hidden;transition:visibility 0s .4s}
+.postal.verso .tras,.postal:not(.verso) .frente{transition:visibility 0s}
+
+/* Frente: uma fotografia deitada enche o postal; as que estão ao alto ficam lado a lado com o título. */
+.frente{padding:calc(var(--w)*.022);display:flex;gap:calc(var(--w)*.022)}
+.frente .foto{flex:1;position:relative;overflow:hidden;background:var(--c)}
+.frente img,.frente video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.frente.alta .foto{flex:0 0 46%}
+.frente.alta .foto.b{flex:1}
+.frente .cor{flex:1;background:var(--c);color:var(--ct);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--w)*.032)}
+.frente h2{font-size:calc(var(--w)*.062);margin-bottom:.22em;overflow-wrap:break-word}
+.frente .cor.longo h2{font-size:calc(var(--w)*.044)}
+.frente p{font-size:clamp(14px,calc(var(--w)*.019),18px);line-height:1.35}
+.frente .sobre{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:calc(var(--w)*.12) calc(var(--w)*.032) calc(var(--w)*.028);background:linear-gradient(#0000,#000a)}
+
+/* Verso */
+.tras{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fbfcfd}
+.mensagem{padding:calc(var(--w)*.032);overflow:auto;border-right:2px solid var(--azul);margin:calc(var(--w)*.03) 0;padding-block:0;overscroll-behavior:contain}
+.mensagem h2{font-size:clamp(24px,calc(var(--w)*.038),40px);margin-bottom:.5em}
+.mensagem .texto{font-size:16px}
+.morada{position:relative;padding:calc(var(--w)*.03);display:flex;flex-direction:column;overflow:auto}
+.correio{display:flex;justify-content:flex-end;height:calc(var(--w)*.15);flex:none;margin-bottom:calc(var(--w)*.028);position:relative}
+.selo{width:calc(var(--w)*.12);height:calc(var(--w)*.15);padding:calc(var(--w)*.009);background:#fff;
+ -webkit-mask:radial-gradient(circle at 50% 50%,#0000 30%,#000 33%) calc(var(--w)*-.005) calc(var(--w)*-.005)/calc(var(--w)*.01) calc(var(--w)*.01),linear-gradient(#000,#000) 50%/calc(100% - var(--w)*.01) calc(100% - var(--w)*.01) no-repeat;
+ mask:radial-gradient(circle at 50% 50%,#0000 30%,#000 33%) calc(var(--w)*-.005) calc(var(--w)*-.005)/calc(var(--w)*.01) calc(var(--w)*.01),linear-gradient(#000,#000) 50%/calc(100% - var(--w)*.01) calc(100% - var(--w)*.01) no-repeat}
+.correio{filter:drop-shadow(0 0 1px #12305e) drop-shadow(0 1px 1px #12305e66)}
+.selo img,.selo i{display:block;width:100%;height:100%;object-fit:cover;background:var(--c)}
+.carimbo{position:absolute;right:calc(var(--w)*.075);top:calc(var(--w)*.012);height:calc(var(--w)*.125);width:auto;overflow:visible;transform:rotate(-9deg);fill:none;stroke:var(--vermelho);opacity:.88}
+.carimbo text{fill:var(--vermelho);stroke:none;font:800 21px "Rethink Sans",sans-serif;text-anchor:middle}
+.ficha{gap:0}
+.ficha>div{border-bottom:1.5px solid #12305e66;padding:5px 0}
+.ficha dt{font-size:14px;font-weight:500;line-height:1.3}.ficha dd{font-weight:600;line-height:1.35}
+.local{padding:0 0 8px;font-weight:600;border-bottom:1.5px solid #12305e66;line-height:1.35}
+.imagens{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px}
+.imagens button{position:relative;width:64px;height:64px;overflow:hidden;cursor:zoom-in}
+.imagens img{width:100%;height:100%;object-fit:cover}
+.imagens button:hover{outline:3px solid var(--vermelho)}
+.imagens .v{width:134px}
+.imagens .v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:12px solid #0000;border-left:20px solid #fff;border-right:0;filter:drop-shadow(0 1px 3px #000)}
+
+#maos{position:fixed;z-index:6;inset:auto 0 var(--estante) 0;height:66px;display:flex;justify-content:center;align-items:center;gap:8px}
+#maos button{min-height:46px;padding:0 20px;font-weight:600;background:var(--azul);color:#fff}
+#maos button:hover{background:#000}
+#maos .meio{background:var(--vermelho)}
+#estante{position:fixed;z-index:6;inset:auto 0 0 0;height:var(--estante);display:flex;gap:7px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;padding:16px clamp(12px,2.4vw,34px) 0;background:var(--azul);scrollbar-width:thin;scrollbar-color:#fff6 #0000}
+#estante button{flex:1 0 82px;max-width:130px;height:78px;overflow:hidden;background:var(--c);transition:height .2s;color:var(--ct);font-weight:800;font-size:15px;line-height:1.05;border:3px solid #fff;border-bottom:0}
+#estante img{width:100%;height:100%;object-fit:cover}
+#estante button:hover{height:86px}
+#estante [aria-current]{height:94px;border-color:var(--vermelho)}
+#estante button:focus-visible{outline-color:#fff;outline-offset:-6px}
+
+@media(max-width:760px){
+ :root{--estante:84px;--w:min(calc(100vw - 32px),calc((100dvh - 230px)*.7));--h:min(calc(var(--w)*1.46),calc(100dvh - 222px))}
+ .frente,.frente.alta{flex-direction:column;padding:12px;gap:12px}
+ .frente.alta .foto{flex:1 1 60%}.frente.alta .foto.b{display:none}
+ .frente .cor{flex:0 0 auto;padding:14px}
+ .frente h2,.frente .cor.longo h2{font-size:clamp(24px,8vw,34px)}.frente .sobre{padding:90px 14px 14px}
+ .tras{display:block;overflow:auto}
+ .mensagem,.morada{overflow:visible;border:0;margin:0;padding:16px}
+ .mensagem{border-bottom:2px solid var(--azul);padding-top:20px}
+ .correio{height:104px}.selo{width:84px;height:104px;padding:6px;mask:none;-webkit-mask:none}.carimbo{height:88px;right:56px;top:8px}
+ #topo{padding:0 8px}#topo a,#topo button{padding:0 6px;font-size:15px}#topo>a{font-size:17px}
+ #estante{padding-top:12px}#estante button{flex-basis:62px;height:58px;font-size:12px}#estante button:hover{height:62px}#estante [aria-current]{height:70px}
+ #maos button{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){.postal,.vira,#estante button{transition:none}}
+</style></head><body>
+<header id="topo"></header>
+<main id="mesa" aria-live="polite"></main>
+<div id="maos"></div>
+<nav id="estante"></nav>
+<script src="conteudo.js"></script><script src="comum.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), mesa = $("mesa");
+/* O primeiro postal é a apresentação e o último o contacto. Os outros vêm de conteudo.js. */
+const OLA = { id: "sobre", cor: "#12305e" }, ADEUS = { id: "contacto", cor: "#d3222a" };
+const monte = [OLA, ...projetos, ADEUS];
+const TORTO = [0, -2.6, 3.4, -5.2];
+let i = 0, verso = false;
+const alta = new Map();
+const mede = p => { const c = p === OLA ? "hugo-4" : p === ADEUS ? "hugo-3" : capa(p); if (!c || alta.has(c)) return Promise.resolve(alta.get(c)); return new Promise(r => { const g = new Image(); g.onload = () => { alta.set(c, g.naturalHeight > g.naturalWidth); r(); }; g.onerror = r; g.src = `media/g/${c}.jpg`; }); };
+const pt = () => lingua === "pt";
+
+function frente(p) {
+  if (p === OLA) return `<div class="lado frente"><div class="foto">${img("hugo-4", "g", PESSOA.nome)}<div class="sobre"><h2>${pt() ? "Olá, sou a Beatriz." : "Hello, I'm Beatriz."}</h2><p>${pt() ? "Danço, crio e coreografo. Vire o postal para me conhecer, ou passe ao seguinte para ver o trabalho." : "I dance, create and choreograph. Turn the card over to meet me, or move on to see the work."}</p></div></div></div>`;
+  if (p === ADEUS) return `<div class="lado frente"><div class="foto">${img("hugo-3", "g", PESSOA.nome)}<div class="sobre"><h2>${pt() ? "Agora escreva-me." : "Now write to me."}</h2><p>${pt() ? "O contacto está no verso." : "My contact is on the back."}</p></div></div></div>`;
+  const f = fotos(p), c = capa(p), v = curto(p), tit = `<h2>${p.titulo}</h2><p>${[p.com || t(p.tipo), p.ano].filter(Boolean).join(", ")}</p>`, bloco = `<div class="cor${p.titulo.length > 16 ? " longo" : ""}">${tit}</div>`;
+  if (!c) return `<div class="lado frente">${bloco}</div>`;
+  if (alta.get(c)) return `<div class="lado frente alta"><div class="foto">${img(c, "g", p.titulo)}</div>${bloco}</div>`;
+  return `<div class="lado frente"><div class="foto">${v || img(c, "g", p.titulo)}<div class="sobre">${tit}</div></div></div>`;
+}
+const carimbo = (a, b) => `<svg class="carimbo" viewBox="0 0 230 120" aria-hidden="true"><g stroke-width="3.5"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="40"/><path d="M118 32q14-12 28 0t28 0 28 0 28 0M121 51q14-12 28 0t28 0 28 0 28 0M121 70q14-12 28 0t28 0 28 0 28 0M118 89q14-12 28 0t28 0 28 0 28 0"/></g><text x="60" y="67">${a}</text></svg>`;
+const correio = (s, a) => `<div class="correio">${carimbo(a)}<div class="selo">${s ? img(s, "p") : "<i></i>"}</div></div>`;
+function tras(p) {
+  if (p === OLA) return `<div class="lado tras"><div class="mensagem" tabindex="0"><h2>${PESSOA.nome}</h2><div class="texto">${paragrafos(PESSOA.bio)}</div></div><div class="morada">${correio(PESSOA.retrato, new Date().getFullYear())}<dl class="ficha"><div><dt>Email</dt><dd style="overflow-wrap:anywhere">${email()}</dd></div><div><dt>Instagram</dt><dd>${instagram()}</dd></div></dl></div></div>`;
+  if (p === ADEUS) return `<div class="lado tras"><div class="mensagem"><h2>${pt() ? "Vamos fazer alguma coisa juntos?" : "Shall we make something together?"}</h2><div class="texto">${paragrafos(PESSOA.criacao)}</div></div><div class="morada">${correio(PESSOA.retrato2, new Date().getFullYear())}<dl class="ficha"><div><dt>${pt() ? "Para" : "To"}</dt><dd>${PESSOA.nome}</dd></div><div><dt>Email</dt><dd style="overflow-wrap:anywhere">${email()}</dd></div><div><dt>Instagram</dt><dd>${instagram()}</dd></div></dl></div></div>`;
+  const f = fotos(p), texto = paragrafos(p.texto);
+  const im = p.media?.length ? `<div class="imagens">${p.media.map(m => m.video ? `<button class="v" data-ver="${p.id}:${m.video}" aria-label="${pt() ? "Ver o vídeo" : "Watch the video"}">${img(m.capa, "p")}</button>` : `<button data-ver="${p.id}:${m}" aria-label="${pt() ? "Ampliar fotografia" : "Enlarge photograph"}">${img(m, "p")}</button>`).join("")}</div>` : `<p style="margin-top:14px">${t(U.embreve)}</p>`;
+  const local = [legenda(p), t(p.onde)].filter(Boolean).join("<br>");
+  return `<div class="lado tras" style="--c:${cor(p)}"><div class="mensagem" tabindex="0"><h2>${p.titulo}</h2>${texto ? `<div class="texto">${texto}</div>` : ""}${im}</div><div class="morada" tabindex="0">${correio(f[1] || f[0], p.ano)}${local ? `<p class="local">${local}</p>` : ""}${insta(p).replace("<p>", '<p class="local" style="padding-top:8px">')}${ficha(p)}</div></div>`;
+}
+const vars = p => `--c:${cor(p)};--ct:${sobreCor(p)}`;
+let vez = 0;
+async function mostra() {
+  const n = ++vez, l = [0, 1, 2, 3].map(k => monte[(i + k) % monte.length]);
+  await Promise.all(l.map(mede)); if (n !== vez) return;
+  mesa.innerHTML = l.map((p, k) => `<article class="postal${k ? "" : " topo"}${!k && verso ? " verso" : ""}" ${k ? 'aria-hidden="true" inert' : ""} style="z-index:${9 - k};--r:${TORTO[k]}deg;--x:${[0, 10, -14, 18][k]}px;--y:${[0, 6, 4, -4][k]}px;${vars(p)}"><div class="vira">${frente(p)}${k ? "" : tras(p)}</div></article>`).join("");
+  desenha();
+}
+function desenha() {
+  const p = monte[i];
+  $("topo").innerHTML = `<a href="#sobre">${PESSOA.nome}</a><nav><a href="#contacto">${t(U.contacto)}</a><button data-lingua>${t(U.outra)}</button></nav>`;
+  $("maos").innerHTML = `<button data-a="-1">${t(U.anterior)}</button><button class="meio" data-a="v">${verso ? (pt() ? "Ver a frente" : "See the front") : (pt() ? "Virar o postal" : "Turn it over")}</button><button data-a="1">${t(U.seguinte)}</button>`;
+  const e = $("estante"); e.setAttribute("aria-label", pt() ? "Todos os postais" : "All postcards");
+  e.innerHTML = monte.map(q => { const c = q === OLA ? "hugo-4" : q === ADEUS ? "hugo-3" : capa(q), nome = q === OLA ? t(U.sobre) : q === ADEUS ? t(U.contacto) : q.titulo; return `<button data-p="${q.id}" title="${nome}" aria-label="${nome}" style="${vars(q)}"${q === p ? ' aria-current="true"' : ""}>${c ? img(c, "p", "", 'loading="lazy"') : nome}</button>`; }).join("");
+  const a = e.querySelector("[aria-current]"); e.scrollLeft = a.offsetLeft - e.clientWidth / 2 + a.clientWidth / 2;
+}
+function vira() {
+  verso = !verso; mesa.querySelector(".topo").classList.toggle("verso", verso);
+  const b = $("maos").querySelector(".meio"); b.textContent = verso ? (pt() ? "Ver a frente" : "See the front") : (pt() ? "Virar o postal" : "Turn it over");
+}
+let ocupado = false;
+function passa(d, dir = d > 0 ? -1 : 1) {
+  if (ocupado) return;
+  const novo = monte[(i + d + monte.length) % monte.length], c = mesa.querySelector(".topo");
+  const vaiPara = () => { ocupado = false; vai(novo.id); };
+  if (calmo || !c) return vaiPara();
+  ocupado = true; c.style.setProperty("--x", dir * innerWidth + "px"); c.style.setProperty("--r", dir * 22 + "deg"); setTimeout(vaiPara, 260);
+}
+/* Atirar o postal com o dedo ou o rato; um toque simples vira-o. */
+let g = null;
+mesa.addEventListener("pointerdown", e => { const c = e.target.closest(".topo"); if (!c || e.button || e.target.closest("a,button") || ocupado) return; g = { c, x: e.clientX, y: e.clientY, d: 0, id: e.pointerId }; });
+addEventListener("pointermove", e => { if (!g || e.pointerId !== g.id) return; g.d = e.clientX - g.x; if (Math.abs(g.d) > 8 && !(verso && e.pointerType === "mouse")) { g.mexeu = true; g.c.classList.add("pega"); g.c.style.setProperty("--x", g.d + "px"); g.c.style.setProperty("--r", g.d / 40 + "deg"); } });
+addEventListener("pointerup", e => { if (!g || e.pointerId !== g.id) return; const { c, d, mexeu, y } = g; g = null; c.classList.remove("pega"); if (mexeu && Math.abs(d) > Math.min(120, innerWidth * .2)) return passa(d < 0 ? 1 : -1, Math.sign(d)); c.style.setProperty("--x", "0px"); c.style.setProperty("--r", "0deg"); if (!mexeu && Math.abs(d) < 5 && Math.abs(e.clientY - y) < 8 && !verso) vira(); });
+addEventListener("pointercancel", () => { if (!g) return; g.c.classList.remove("pega"); g.c.style.setProperty("--x", "0px"); g.c.style.setProperty("--r", "0deg"); g = null; });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-a]"), p = e.target.closest("[data-p]");
+  if (a) { const k = a.dataset.a; k === "v" ? vira() : passa(+k); }
+  if (p) vai(p.dataset.p);
+});
+addEventListener("keydown", e => { if (visor.open) return; if (e.key === "ArrowRight") passa(1); if (e.key === "ArrowLeft") passa(-1); if (e.key === "Escape" && verso) vira(); });
+function leRota() { const r = rota(), k = monte.findIndex(p => p.id === r); i = k < 0 ? 0 : k; verso = r === "contacto"; const foco = document.activeElement?.closest?.("[data-a],[data-p]")?.dataset; mostra().then(() => { if (foco) (document.querySelector(foco.a ? `[data-a="${foco.a}"]` : `[data-p="${foco.p}"]`))?.focus({ preventScroll: true }); }); }
+addEventListener("hashchange", leRota);
+addEventListener("lingua", () => mostra().then(() => document.querySelector("[data-lingua]").focus()));
+leRota();
+}
+</script></body></html>

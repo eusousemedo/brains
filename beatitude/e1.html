@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Beatriz Pereira, E1 A dança pode ser</title>
+<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira built around one unfinished sentence: dance can be the sun, clay, football, a ritual. Visitors scroll through the answers, the active word stretches across the screen and the colour and photograph change with it. Kinetic typography, word wheel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+:root{--c:#d9d9d6;--ct:#000;--m:clamp(16px,2.6vw,42px)}
+html,body{height:100%}
+body{background:var(--c);color:var(--ct);font:400 17px/1.5 Anybody,"Arial Narrow",Arial,sans-serif;transition:background-color .45s,color .3s}
+h1,h2{font-weight:900;line-height:.94;text-wrap:balance}
+a{text-underline-offset:4px}
+#topo{position:fixed;z-index:5;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:8px var(--m);pointer-events:none}
+#topo>*{pointer-events:auto}
+#topo a,#topo button{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:600}
+#topo>a{margin-left:-8px;font-weight:800}#topo nav{margin-right:-8px}
+#topo nav,#topo>a{background:var(--c);transition:background-color .45s}
+#topo :is(a,button):hover{text-decoration:underline}
+#roda{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+#lista{overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;height:100vh;height:100dvh;padding:calc(50dvh - 60px) 0;outline-offset:-6px;overscroll-behavior:contain;-webkit-mask:linear-gradient(#0000 15%,#000 28% 74%,#0000 88%);mask:linear-gradient(#0000 15%,#000 28% 74%,#0000 88%)}
+#lista::-webkit-scrollbar{display:none}
+#frase{position:absolute;z-index:3;left:var(--m);top:74px;font-size:clamp(24px,2.7vw,42px);font-weight:500;pointer-events:none;line-height:1.1}
+/* A palavra ativa estica-se; as outras encolhem. O tipo dança. */
+.r{display:flex;align-items:center;height:120px;scroll-snap-align:center;padding:0 var(--m);text-decoration:none;white-space:nowrap;font-size:var(--fs);line-height:1;font-variation-settings:"wdth" 50,"wght" 300;transition:font-variation-settings .5s cubic-bezier(.2,.9,.2,1)}
+.r.sim{font-variation-settings:"wdth" 150,"wght" 900}
+.r:focus-visible{outline-offset:-8px}
+#ve{position:relative;overflow:hidden}
+#ve img,#ve video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ve .nova{animation:entra .5s cubic-bezier(.3,.8,.2,1)}
+@keyframes entra{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+#ve.sobe .nova{animation-name:entra2}@keyframes entra2{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+#qual{position:absolute;z-index:3;left:var(--m);bottom:26px;right:calc(100% - 56%);display:flex;align-items:center;gap:20px;line-height:1.3}
+#qual b{display:block;font-weight:800;font-size:clamp(18px,1.6vw,24px)}
+#qual a{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--ct);color:var(--c);text-decoration:none;font-weight:700;transition:background-color .3s,color .3s}
+#qual a:hover{outline:3px solid var(--ct);outline-offset:3px}
+
+#folha{min-height:100vh;padding:0 var(--m) 60px}
+.cabo{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:var(--m);align-items:end;min-height:min(86vh,860px);padding:92px 0 var(--m)}
+.cabo .p{font-size:clamp(20px,2vw,30px);font-weight:500;line-height:1.15;margin-bottom:10px}
+.cabo h1{font-size:var(--ft);font-variation-settings:"wdth" 130,"wght" 900;outline:0;margin-bottom:.35em;overflow-wrap:break-word;line-height:.95}
+.cabo .tit{font-weight:800;font-size:clamp(21px,2.2vw,34px);line-height:1.1;margin-bottom:10px}
+.cabo figure{height:min(74vh,740px)}.cabo figure img{width:100%;height:100%;object-fit:cover}
+.duas{display:grid;grid-template-columns:minmax(0,60ch) minmax(0,38ch);gap:30px clamp(30px,6vw,110px);margin:20px 0 56px}
+.duas .texto{font-size:18px}
+.outras{margin-top:70px;display:flex;justify-content:space-between;gap:20px;font-size:clamp(24px,4.4vw,70px);line-height:1;font-weight:800}
+.outras a{text-decoration:none;max-width:48%}.outras a:last-child{text-align:right}
+.outras a:hover{text-decoration:underline;text-decoration-thickness:4px}
+.outras small{display:block;font-size:17px;font-weight:500;line-height:1.5}
+@media(max-width:760px){
+ #roda{grid-template-columns:minmax(0,1fr);grid-template-rows:42dvh minmax(0,1fr)}
+ #ve{grid-row:1}
+ #lista{grid-row:2;height:auto;padding:calc((58dvh - 108px)/2 - 38px) 0 calc((58dvh - 108px)/2 + 40px);margin-top:46px;-webkit-mask:linear-gradient(#0000,#000 30% 60%,#0000 84%);mask:linear-gradient(#0000,#000 30% 60%,#0000 84%)}
+ .r{height:76px}
+ #frase{top:calc(42dvh + 14px);font-size:24px}
+ #topo nav,#topo>a{margin:0;padding:0 4px}
+ #topo{padding:0;background:var(--c);transition:background-color .45s}#topo a,#topo button{padding:0 7px;font-size:15px}
+ #qual{right:var(--m);bottom:14px;justify-content:space-between;font-size:15px}
+ .cabo{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:76px}
+ .cabo figure{height:auto}.cabo figure img{max-height:70vh}
+ .duas{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){body,.r,#qual a{transition:none}#ve .nova,#ve.sobe .nova{animation:none}}
+</style></head><body>
+<header id="topo"></header><main id="m"></main>
+<script src="conteudo.js"></script><script src="comum.js"></script>
+<script>
+{
+const m = document.getElementById("m"), topo = document.getElementById("topo"), pt = () => lingua === "pt";
+/* A primeira resposta é a pergunta, e a última é o convite. Alterna os grupos para que as cores e os temas variem. */
+const PERGUNTA = { id: "sobre", pode: { pt: "o quê?", en: "what?" }, cor: "#ffffff", capa: "retrato-2" };
+const CONVITE = { id: "contacto", pode: { pt: "contigo", en: "with you" }, cor: "#ff5a36", capa: "victorya-1" };
+const filas = ["criacao", "danca", "fotografia"].map(g => projetos.filter(p => p.grupo === g)), misto = [];
+{ const n = projetos.length, pos = filas.flatMap(f => f.map((p, i) => [(i + .5) / f.length * n, p])); pos.sort((a, b) => a[0] - b[0]); misto.push(...pos.map(x => x[1])); }
+const respostas = [PERGUNTA, ...misto, CONVITE];
+const palavra = p => t(p.pode) || p.titulo;
+const capaDe = p => p.capa || capa(p);
+let ativo = 0;
+function pinta(p) { const s = document.documentElement.style; s.setProperty("--c", cor(p)); s.setProperty("--ct", sobreCor(p)); }
+function cabeca() { topo.innerHTML = `<a href="#">${PESSOA.nome}</a><nav><a href="#sobre">${t(U.sobre)}</a><a href="#contacto">${t(U.contacto)}</a><button data-lingua>${t(U.outra)}</button></nav>`; }
+
+function roda() {
+  document.body.style.overflow = "hidden";
+  m.innerHTML = `<div id="roda"><h1 id="frase">${pt() ? "A dança pode ser" : "Dance can be"}</h1><nav id="lista" aria-label="${pt() ? "Respostas" : "Answers"}">${respostas.map((p, i) => `<a class="r" href="#${p.id}" data-i="${i}">${palavra(p)}</a>`).join("")}</nav><div id="ve"></div><div id="qual" aria-live="polite"></div></div>`;
+  const l = document.getElementById("lista"), rs = [...l.children]; medeLetras(l);
+  let dito = -1;
+  const centro = () => Math.max(0, Math.min(rs.length - 1, Math.round(l.scrollTop / rs[0].offsetHeight)));
+  const escolhe = i => {
+    if (i === dito) return; const sobe = i < dito; dito = ativo = i; const p = respostas[i], c = capaDe(p), v = p.media ? curto(p) : "";
+    rs.forEach((r, k) => { r.classList.toggle("sim", k === i); r.style.opacity = k === i ? 1 : Math.max(.6, .92 - Math.abs(k - i) * .13); });
+    pinta(p);
+    const ve = document.getElementById("ve"); ve.className = sobe ? "sobe" : "";
+    ve.querySelectorAll(".nova").forEach(x => x.classList.remove("nova"));
+    ve.insertAdjacentHTML("beforeend", v ? v.replace('class="curto"', 'class="nova"') : c ? img(c, "g", "", 'class="nova"') : `<i class="nova" style="position:absolute;inset:0;background:var(--c)"></i>`);
+    while (ve.children.length > 2) ve.firstChild.remove();
+    document.getElementById("qual").innerHTML = p === PERGUNTA ? `<p>${pt() ? "Role a lista: cada projeto é uma resposta." : "Scroll the list: each project is an answer."}</p><a href="#sobre">${pt() ? "Quem pergunta" : "Who is asking"}</a>` : p === CONVITE ? `<p><b>${PESSOA.email}</b>@${PESSOA.instagram}</p><a href="#contacto">${pt() ? "Contactar" : "Get in touch"}</a>` : `<p><b>${p.titulo}</b>${[p.com || t(p.tipo) || t(U[p.grupo]), p.ano].join(", ")}</p><a href="#${p.id}">${pt() ? "Ver projeto" : "See project"}</a>`;
+  };
+  l.addEventListener("scroll", () => escolhe(centro()), { passive: true });
+  l.addEventListener("click", e => { const r = e.target.closest(".r"); if (r && +r.dataset.i !== ativo) { e.preventDefault(); l.scrollTo({ top: r.dataset.i * r.offsetHeight, behavior: calmo ? "auto" : "smooth" }); } });
+  document.getElementById("roda").addEventListener("wheel", e => { if (!e.target.closest("#lista")) l.scrollBy({ top: e.deltaY }); }, { passive: true });
+  l.addEventListener("focusin", e => { const r = e.target.closest(".r"); if (r && r.matches(":focus-visible")) l.scrollTo({ top: r.dataset.i * r.offsetHeight }); });
+  const a = ativo; l.scrollTop = a * rs[0].offsetHeight; escolhe(a);
+}
+/* Cada palavra recebe o maior corpo que cabe na coluna quando está esticada. */
+function medeLetras(l) {
+  const larg = l.clientWidth - 2 * parseFloat(getComputedStyle(l.firstChild).paddingLeft) - 6, max = innerWidth > 760 ? 118 : 74;
+  const s = document.createElement("span"); s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;font-variation-settings:"wdth" 150,"wght" 900'; l.append(s);
+  for (const r of l.querySelectorAll(".r")) { s.textContent = r.textContent; r.style.setProperty("--fs", Math.min(max, larg / s.offsetWidth * 100) + "px"); }
+  s.remove();
+}
+function folha(p, dentro) {
+  document.body.style.overflow = ""; pinta(p);
+  const w = palavra(p), i = respostas.indexOf(p), a = vizinho(p, -1, respostas), s = vizinho(p, 1, respostas), c = capaDe(p); ativo = i;
+  /* o maior corpo em que a palavra mais comprida cabe inteira */
+  const regua = document.createElement("span"); regua.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;font-variation-settings:"wdth" 130,"wght" 900'; document.body.append(regua);
+  const maior = Math.max(...w.split(" ").map(x => (regua.textContent = x, regua.offsetWidth))) / 100; regua.remove();
+  m.innerHTML = `<article id="folha"><div class="cabo"><div><p class="p">${pt() ? "A dança pode ser" : "Dance can be"}</p><h1 tabindex="-1" style="--ft:min(${(innerWidth > 760 ? 51 : 88) / maior}vw,21vh,190px)">${w}</h1>${p.titulo ? `<p class="tit">${p.titulo}</p><p>${[legenda(p), t(p.onde) || p.ano].filter(Boolean).join("<br>")}</p>${insta(p)}` : ""}${dentro.cabo || ""}</div>${c ? `<figure>${img(c, "g", p.titulo || PESSOA.nome)}</figure>` : ""}</div>${dentro.corpo || ""}
+  <nav class="outras"><a href="#${a.id}"><small>${pt() ? "Ou pode ser" : "Or it can be"}</small>${palavra(a)}</a><a href="#${s.id}"><small>${pt() ? "Ou pode ser" : "Or it can be"}</small>${palavra(s)}</a></nav></article>`;
+  scrollTo(0, 0); m.querySelector("h1").focus({ preventScroll: true });
+}
+function mostra() {
+  const r = rota(), p = porId(r); cabeca();
+  if (p) { const c = capa(p), resto = (p.media || []).filter(x => x !== c); folha(p, { corpo: `${p.texto || p.ficha?.length ? `<div class="duas"><div class="texto">${paragrafos(p.texto)}</div>${ficha(p)}</div>` : ""}${galeria(p, resto) || (c ? "" : `<p>${t(U.embreve)}</p>`)}` }); }
+  else if (r === "sobre") folha(PERGUNTA, { corpo: `<div class="duas"><div class="texto">${paragrafos(PESSOA.bio)}</div><div class="texto"><p>${t(PESSOA.criacao)}</p><p>${t(PESSOA.danca)}</p></div></div><h2 style="font-size:clamp(26px,3vw,46px);margin:0 0 .6em">${t(U.arquivo)}</h2><div class="galeria" style="--alt:clamp(140px,24vh,240px)">${ARQUIVO.map(a => `<button data-ver="arquivo:${a}" aria-label="${pt() ? "Ampliar fotografia do arquivo" : "Enlarge archive photograph"}">${img(a, "p", "", 'loading="lazy"')}</button>`).join("")}</div>` });
+  else if (r === "contacto") folha(CONVITE, { cabo: `<p style="font-size:clamp(18px,2vw,30px);line-height:1.5;overflow-wrap:anywhere">${email()}<br>${instagram()}</p>` });
+  else { if (r !== "") ativo = 0; roda(); }
+}
+addEventListener("hashchange", mostra);
+addEventListener("lingua", () => { mostra(); topo.querySelector("[data-lingua]").focus(); });
+let larg = innerWidth; addEventListener("resize", () => { if (innerWidth !== larg && !rota()) { larg = innerWidth; roda(); } });
+(document.fonts?.load ? Promise.race([document.fonts.load('900 100px Anybody'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(mostra, mostra);
+}
+</script></body></html>

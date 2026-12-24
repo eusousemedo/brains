@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Beatriz Pereira, B1 O chão</title>
+<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira as a studio floor seen from above. Visitors drag across a large grey dance floor where photographs of each project lie in groups, marked with coloured tape, with a floor plan to jump around. Infinite canvas, map, spatial gallery.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+:root{color-scheme:light;--chao:#a9b3b5;--tinta:#14191b;--fita:#ffe14a}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--chao);color:var(--tinta);font:17px/1.5 Barlow,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:.95;text-wrap:balance}
+#vista{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#vista.pega{cursor:grabbing}
+#mundo{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#mundo.anda{transition:transform .9s cubic-bezier(.6,0,.15,1)}
+/* juntas do linóleo e linhas de palco */
+#mundo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 596px,#8b9698 596px 600px)}
+.linha{position:absolute;background:#fff}
+#nome{position:absolute;text-align:center;color:#fff;font-size:330px;letter-spacing:-.02em;line-height:.8;white-space:nowrap}
+.dica{position:absolute;text-align:center;font-size:28px;line-height:1.35;width:760px;background:var(--chao)}
+.zona{position:absolute;color:#fff;font:700 150px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.zona small{display:block;font:500 25px/1.4 Barlow,sans-serif;color:var(--tinta);white-space:normal;max-width:760px;margin-top:14px}
+.grupo{position:absolute;width:600px;height:620px;text-align:left;cursor:pointer;color:inherit;text-decoration:none;display:block}
+.grupo .f{position:absolute;box-shadow:0 2px 3px #0005,0 10px 18px -8px #0006;transition:transform .35s cubic-bezier(.3,1.3,.5,1);background:#dfe4e4}
+.grupo .f img,.grupo .f video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.grupo:hover .f,.grupo:focus-visible .f{transform:translate(var(--dx),var(--dy)) rotate(var(--r2))!important}
+.grupo:focus-visible{outline-width:8px;outline-offset:20px}
+.fita{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(var(--rt));background:var(--c);color:var(--ct);font:600 36px/1.02 "Barlow Condensed",sans-serif;padding:10px 22px 11px;width:max-content;max-width:600px;text-align:center;clip-path:polygon(0 0,1.5% 12%,0 26%,1.5% 42%,0 58%,1.5% 74%,0 100%,100% 100%,98.5% 82%,100% 66%,98.5% 48%,100% 32%,98.5% 14%,100% 0);z-index:9}
+.fita span{display:block;font:500 21px/1.25 Barlow,sans-serif}
+.cruz{position:absolute;left:50%;top:42%;width:230px;height:230px;transform:translate(-50%,-50%) rotate(8deg);background:linear-gradient(var(--c),var(--c)) 50%/100% 34px no-repeat,linear-gradient(var(--c),var(--c)) 50%/34px 100% no-repeat}
+.texto-chao{position:absolute;background:var(--chao);width:780px;font-size:24px;line-height:1.45}
+.texto-chao a{overflow-wrap:anywhere}
+.solta{position:absolute;box-shadow:0 2px 3px #0005,0 10px 18px -8px #0006;cursor:zoom-in}
+.solta img{width:100%;height:auto;pointer-events:none}
+
+#barra{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px;pointer-events:none}
+#barra>*{pointer-events:auto}
+#nav{display:flex;flex-wrap:wrap;gap:6px}
+#nav button,#zoom button,#ficha .fecha{min-height:44px;padding:0 15px;background:var(--fita);font:600 20px/1 "Barlow Condensed",sans-serif;color:#000}
+#nav button:hover,#zoom button:hover,#ficha .fecha:hover{background:#fff}
+#nav [aria-current]{background:var(--tinta);color:#fff}
+#lado{display:grid;gap:6px;justify-items:end}
+#zoom{display:flex;gap:6px}#zoom button{min-width:44px;white-space:nowrap}
+#planta{position:relative;width:216px;background:#fffd;cursor:crosshair;touch-action:none}
+#planta i{position:absolute;width:12px;height:12px;margin:-6px}
+#planta b{position:absolute;border:2px solid #000;pointer-events:none}
+
+#ficha{position:fixed;z-index:10;inset:0 0 0 auto;width:min(700px,48vw);background:#fff;overflow:auto;overscroll-behavior:contain;transform:translateX(102%);visibility:hidden;transition:transform .5s cubic-bezier(.3,0,.1,1),visibility 0s .5s;padding:0 34px 50px}
+#ficha.aberta{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.3,0,.1,1)}
+#ficha .cabo{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:6px;padding:14px 0;background:#fff}
+#ficha h2{font-size:clamp(40px,4.4vw,74px);margin:10px 0 14px;outline:0;overflow-wrap:break-word}
+#ficha .meta{padding:9px 14px;display:inline-block;margin-bottom:22px;font-weight:500}
+#ficha .texto{max-width:60ch;margin-bottom:24px}
+#ficha .ficha{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:28px;gap:16px 24px}
+#ficha .galeria{--alt:230px}
+@media(max-width:800px){
+ #ficha{inset:auto 0 0 0;width:auto;height:66dvh;transform:translateY(102%);padding:0 18px 40px}
+ #planta{display:none}
+ .dica{font-size:44px;width:900px;margin-left:-70px}
+ #barra{padding:10px;align-items:flex-end}
+ #nav button,#zoom button{padding:0 11px;font-size:18px}
+ #zoom{position:fixed;top:10px;right:10px}
+ #ficha h2{font-size:42px;margin-top:0}#ficha .galeria{--alt:170px}
+}
+@media(prefers-reduced-motion:reduce){#mundo.anda,#ficha,#ficha.aberta,.grupo .f{transition:none}}
+</style></head><body>
+<main id="vista" aria-label="Chão"><div id="mundo"></div></main>
+<div id="barra"><nav id="nav"></nav><div id="lado"><div id="planta" aria-hidden="true"></div><div id="zoom"></div></div></div>
+<aside id="ficha" aria-live="off"></aside>
+<script src="conteudo.js"></script><script src="comum.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), vista = $("vista"), mundo = $("mundo"), aside = $("ficha"), planta = $("planta");
+/* O chão arruma-se sozinho: cada grupo tem uma zona e cada projeto novo ocupa o lugar seguinte. */
+const PW = 780, PH = 800, C = projetos.filter(p => p.grupo === "criacao"), D = projetos.filter(p => p.grupo === "danca"), S = projetos.filter(p => p.grupo === "fotografia");
+const ALT = 3, meio = 1560, topoY = 480;
+const colC = Math.ceil(C.length / ALT), colD = Math.ceil(D.length / ALT);
+const x0 = 300 + colC * PW, L = x0 + meio + colD * PW + 300;           // x0: onde acaba a zona de criação
+const fotoY = topoY + ALT * PH + 700, colS = Math.floor((L - 600) / PW), H = fotoY + Math.ceil(S.length / colS) * PH + 1000;
+const cx = x0 + meio / 2, cy = topoY + ALT * PH / 2 - 60;
+let semente = 7; const acaso = () => (semente = semente * 16807 % 2147483647) / 2147483647;
+const lugar = new Map();
+C.forEach((p, i) => lugar.set(p.id, [x0 - (Math.floor(i / ALT) + 1) * PW + 60, topoY + (i % ALT) * PH]));
+D.forEach((p, i) => lugar.set(p.id, [x0 + meio + Math.floor(i / ALT) * PW + 60, topoY + (i % ALT) * PH]));
+S.forEach((p, i) => lugar.set(p.id, [300 + (i % colS) * PW * (S.length < colS ? (L - 600) / PW / colS : 1) + 60, fotoY + Math.floor(i / colS) * PH]));
+for (const [k, [x, y]] of lugar) lugar.set(k, [x + (acaso() - .5) * 90, y + (acaso() - .5) * 90]);
+
+/* Até cinco fotografias por grupo, espalhadas como se tivessem sido pousadas à mão. */
+const POS = [[110, 40, 360, 440], [0, 150, 270, 330], [330, 190, 260, 320], [30, 0, 250, 200], [350, 10, 240, 190]];
+function grupo(p) {
+  const [x, y] = lugar.get(p.id), f = fotos(p).slice(0, 5), v = curto(p);
+  const n = f.length + (v ? 1 : 0);
+  if (v) f.splice(1, 0, { v });
+  const pilha = f.slice(0, 5).map((m, i) => {
+    const [a, b, w, h] = n === 1 ? [60, 40, 480, 440] : POS[i], r = (acaso() - .5) * 13, dx = (a + w / 2 - 300) * .28, dy = (b + h / 2 - 260) * .2;
+    return `<div class="f" style="left:${a}px;top:${b}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:${i ? 5 - i : 6};--dx:${dx}px;--dy:${dy}px;--r2:${r * .3}deg">${m.v ? m.v : img(m, "p", "", 'loading="lazy" draggable="false"')}</div>`;
+  }).join("");
+  return `<a class="grupo" draggable="false" href="#${p.id}" data-id="${p.id}" style="left:${x}px;top:${y}px;--c:${cor(p)};--ct:${sobreCor(p)};--rt:${(acaso() - .5) * 6}deg">${pilha || '<div class="cruz"></div>'}<div class="fita">${p.titulo}<span>${[p.com || t(p.tipo), p.ano].filter(Boolean).join(", ")}</span></div></a>`;
+}
+function desenha() {
+  semente = 99; const l = lingua === "pt";
+  mundo.style.width = L + "px"; mundo.style.height = H + "px";
+  const lin = (x, y, w, h) => `<div class="linha" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
+  mundo.innerHTML = lin(x0 + 60, 200, 14, fotoY - 700) + lin(x0 + meio - 74, 200, 14, fotoY - 700) + lin(200, fotoY - 300, L - 400, 14) +
+  `<div class="zona" style="right:${L - x0 + 20}px;top:200px;text-align:right">${t(U.criacao)}</div><div class="zona" style="left:${x0 + meio + 60}px;top:200px">${t(U.danca)}</div><div class="zona" style="left:320px;top:${fotoY - 220}px">${t(U.fotografia)}</div>
+  <h1 id="nome" style="left:${x0}px;width:${meio}px;top:${cy - 640}px">Beatriz<br>Pereira</h1>
+  <button class="solta" data-vai="sobre" style="left:${cx - 270}px;top:${cy - 60}px;width:540px;cursor:pointer;transform:rotate(-3deg)" tabindex="-1" aria-hidden="true">${img("retrato-1", "g", "", 'draggable="false"')}</button>
+  <p class="dica" style="left:${cx - 380}px;top:${cy + 530}px">${l ? "Arraste o chão para andar. À esquerda estão as criações, à direita o trabalho como intérprete, em baixo a fotografia." : "Drag the floor to walk around. Creations are on the left, work as a performer on the right, photography below."}</p>
+  <section class="texto-chao texto" id="t-sobre" style="left:${x0 + 200}px;top:${H - 1000}px;width:900px"><h2 style="font-size:120px;color:#fff;margin-bottom:20px">${t(U.sobre)}</h2>${paragrafos(PESSOA.bio)}</section>
+  <section class="texto-chao" id="t-contacto" style="left:${x0 + 1250}px;top:${H - 1000}px;width:600px"><h2 style="font-size:120px;color:#fff;margin-bottom:20px">${t(U.contacto)}</h2><p>${email()}<br>${instagram()}</p></section>` +
+  [...C, ...D, ...S].map(grupo).join("") +
+  ARQUIVO.map((a, i) => { const dir = i % 2, n = Math.floor(i / 2), w = 300; const x = dir ? x0 + meio + 60 + n * 400 : x0 - 380 - n * 400;
+    return `<button class="solta" data-ver="arquivo:${a}" aria-label="${l ? "Ampliar fotografia do arquivo" : "Enlarge archive photograph"}" style="left:${x + acaso() * 60}px;top:${H - 880 + acaso() * 260}px;width:${w}px;transform:rotate(${(acaso() - .5) * 16}deg)">${img(a, "p", "", 'loading="lazy" draggable="false"')}</button>`; }).join("");
+  $("nav").innerHTML = [["", PESSOA.nome], ["criacao", t(U.criacao)], ["danca", t(U.danca)], ["fotografia", t(U.fotografia)], ["sobre", t(U.sobre)], ["contacto", t(U.contacto)]].map(([k, n]) => `<button data-vai="${k}">${n}</button>`).join("") + `<button data-lingua>${t(U.outra)}</button>`;
+  $("zoom").innerHTML = `<button data-z="1.35" aria-label="${l ? "Aproximar" : "Zoom in"}">+</button><button data-z="0.74" aria-label="${l ? "Afastar" : "Zoom out"}">−</button><button data-z="0">${l ? "Ver tudo" : "See all"}</button>`;
+  planta.style.height = 216 * H / L + "px";
+  planta.innerHTML = projetos.map(p => { const [x, y] = lugar.get(p.id); return `<i style="left:${(x + 300) / L * 100}%;top:${(y + 300) / H * 100}%;background:${cor(p)}"></i>`; }).join("") + "<b></b>";
+}
+
+/* Câmara */
+const cam = { x: cx, y: cy, z: 1 };
+const estreito = () => innerWidth <= 800;
+const minZ = () => Math.min(innerWidth / L, innerHeight / H) * .95;
+function aplica(anda) {
+  cam.z = Math.max(minZ(), Math.min(1.6, cam.z)); cam.x = Math.max(0, Math.min(L, cam.x)); cam.y = Math.max(0, Math.min(H, cam.y));
+  mundo.classList.toggle("anda", !!anda && !calmo);
+  mundo.style.transform = `translate(${innerWidth / 2 - cam.x * cam.z}px,${innerHeight / 2 - cam.y * cam.z}px) scale(${cam.z})`;
+  const w = innerWidth / cam.z / L * 100, h = innerHeight / cam.z / H * 100, q = planta.querySelector("b"), a = Math.max(0, cam.x / L * 100 - w / 2), b = Math.max(0, cam.y / H * 100 - h / 2);
+  q.style.cssText = `left:${a}%;top:${b}%;width:${Math.min(100 - a, w)}%;height:${Math.min(100 - b, h)}%`;
+}
+function foca(x, y, z, anda = true) { cam.x = x; cam.y = y; cam.z = z; aplica(anda); }
+const cabe = (w, h) => Math.min(innerWidth / w, innerHeight / h);
+const SITIOS = {
+  "": () => foca(cx, cy + 20, estreito() ? cabe(1080, 1750) : cabe(2300, 1400)),
+  criacao: () => foca(x0 - colC * PW / 2, topoY + ALT * PH / 2 - 80, estreito() ? cabe(PW * 1.1, 1500) : cabe(colC * PW + 300, ALT * PH + 500)),
+  danca: () => foca(x0 + meio + colD * PW / 2, topoY + ALT * PH / 2 - 80, estreito() ? cabe(PW * 1.1, 1500) : cabe(colD * PW + 300, ALT * PH + 500)),
+  fotografia: () => estreito() ? foca(lugar.get(S[0].id)[0] + 300, fotoY + 250, cabe(PW * 1.1, 1500)) : foca(L / 2, fotoY + 250, cabe(L, 1500)),
+  sobre: () => foca(x0 + 650, H - 520, cabe(1000, estreito() ? 1700 : 1180)),
+  contacto: () => foca(x0 + 1550, H - 780, cabe(estreito() ? 720 : 1700, 1000))
+};
+function fecha() { aside.classList.remove("aberta"); }
+function mostra(anda = true) {
+  const r = rota(), p = porId(r);
+  for (const b of document.querySelectorAll("[data-vai]")) b.dataset.vai === r ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current");
+  if (!p) { fecha(); (SITIOS[r] || SITIOS[""])(); aplica(anda); return; }
+  const [x, y] = lugar.get(p.id), e = estreito(), larg = e ? 0 : Math.min(700, innerWidth * .48);
+  const z = e ? Math.min(innerWidth / 680, innerHeight * .34 / 660) : Math.min((innerWidth - larg) / 780, innerHeight / 800);
+  foca(x + 300 + larg / 2 / z, y + 310 + (e ? innerHeight * .33 / z : 0), z, anda);
+  const zona = projetos.filter(q => q.grupo === p.grupo);
+  aside.innerHTML = `<div class="cabo"><button class="fecha" data-vai="${vizinho(p, -1, zona).id}">${t(U.anterior)}</button><button class="fecha" data-vai="${vizinho(p, 1, zona).id}">${t(U.seguinte)}</button><button class="fecha" data-fecha>${t(U.fechar)}</button></div>
+  <h2 tabindex="-1">${p.titulo}</h2><div class="meta" style="background:${cor(p)};color:${sobreCor(p)}"><p>${[legenda(p), t(p.onde) || p.ano].filter(Boolean).join("<br>")}</p>${insta(p)}</div><div class="texto">${paragrafos(p.texto)}</div>${ficha(p)}${galeria(p) || `<p>${t(U.embreve)}</p>`}`;
+  aside.scrollTop = 0; aside.classList.add("aberta"); aside.querySelector("h2").focus({ preventScroll: true });
+}
+
+/* Arrastar, aproximar com dois dedos, roda do rato e setas */
+const dedos = new Map(); let andou = 0;
+vista.addEventListener("pointerdown", e => { if (e.button) return; dedos.set(e.pointerId, [e.clientX, e.clientY]); if (dedos.size === 1) andou = 0; });
+addEventListener("pointermove", e => {
+  const a = dedos.get(e.pointerId); if (!a) return;
+  const b = [e.clientX, e.clientY];
+  if (dedos.size === 2) {
+    const o = [...dedos].find(([k]) => k !== e.pointerId)[1], d1 = Math.hypot(a[0] - o[0], a[1] - o[1]), d2 = Math.hypot(b[0] - o[0], b[1] - o[1]);
+    zoomEm(d2 / (d1 || 1), (b[0] + o[0]) / 2, (b[1] + o[1]) / 2); andou = 99;
+  } else {
+    andou += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (andou > 6) { vista.classList.add("pega"); cam.x -= (b[0] - a[0]) / cam.z; cam.y -= (b[1] - a[1]) / cam.z; aplica(); }
+  }
+  dedos.set(e.pointerId, b);
+});
+for (const x of ["pointerup", "pointercancel"]) addEventListener(x, e => { dedos.delete(e.pointerId); vista.classList.remove("pega"); });
+vista.addEventListener("click", e => { if (andou > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+vista.addEventListener("dragstart", e => e.preventDefault());
+function zoomEm(f, px, py) {
+  const wx = cam.x + (px - innerWidth / 2) / cam.z, wy = cam.y + (py - innerHeight / 2) / cam.z;
+  const z = Math.max(minZ(), Math.min(1.6, cam.z * f)); cam.z = z;
+  cam.x = wx - (px - innerWidth / 2) / z; cam.y = wy - (py - innerHeight / 2) / z; aplica();
+}
+vista.addEventListener("wheel", e => { e.preventDefault(); const u = e.deltaMode ? 30 : 1; if (e.ctrlKey || e.metaKey) zoomEm(Math.exp(-e.deltaY * u * .006), e.clientX, e.clientY); else { cam.x += e.deltaX * u / cam.z; cam.y += e.deltaY * u / cam.z; aplica(); } }, { passive: false });
+addEventListener("keydown", e => {
+  if (visor.open) return;
+  if (e.key === "Escape" && aside.classList.contains("aberta")) return sai();
+  if (e.target.closest("#ficha")) return;
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d) { e.preventDefault(); foca(cam.x + d[0] * innerWidth * .4 / cam.z, cam.y + d[1] * innerHeight * .4 / cam.z, cam.z); }
+});
+/* Ao navegar com Tab, a câmara segue o foco. */
+vista.addEventListener("focusin", e => {
+  vista.scrollTo(0, 0); if (!e.target.matches(":focus-visible")) return;
+  const g = e.target.closest(".grupo"); if (g) { const [x, y] = lugar.get(g.dataset.id); foca(x + 300, y + 310, cabe(1200, 900)); }
+});
+vista.addEventListener("scroll", () => vista.scrollTo(0, 0));
+const naPlanta = e => { const r = planta.getBoundingClientRect(); foca((e.clientX - r.left) / r.width * L, (e.clientY - r.top) / r.height * H, Math.max(cam.z, .4), e.type === "pointerdown"); };
+planta.addEventListener("pointerdown", e => { planta.setPointerCapture(e.pointerId); naPlanta(e); });
+planta.addEventListener("pointermove", e => { if (e.buttons) naPlanta(e); });
+
+function sai() { const id = rota(), p = porId(id); fecha(); history.pushState(null, "", "#"); if (p) { const [x, y] = lugar.get(id); foca(x + 300, y + 310, cabe(1500, 1300)); mundo.querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true }); } }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-vai]");
+  if (b) { if (rota() === b.dataset.vai) mostra(); else vai(b.dataset.vai); }
+  if (e.target.closest("[data-fecha]")) sai();
+  const z = e.target.closest("[data-z]");
+  if (z) +z.dataset.z ? foca(cam.x, cam.y, cam.z * z.dataset.z) : foca(L / 2, H / 2, minZ());
+});
+addEventListener("hashchange", () => mostra());
+addEventListener("resize", () => aplica());
+addEventListener("lingua", () => { desenha(); aplica(); if (porId(rota())) mostra(false); });
+desenha(); mostra(false);
+}
+</script></body></html>
