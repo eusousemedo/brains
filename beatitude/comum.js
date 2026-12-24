@@ -75,3 +75,6 @@ document.addEventListener("click", e => {
 document.documentElement.lang = lingua === "pt" ? "pt-PT" : "en";
 const rota = () => decodeURIComponent(location.hash.slice(1));
 const vai = h => { location.hash = h; };
+
+/* Dá a cada fotografia da galeria o espaço da sua proporção real. */
+document.addEventListener("load", e => { const i = e.target; if (i.tagName === "IMG" && i.closest(".galeria") && i.naturalHeight) i.closest(".galeria>*").style.setProperty("--r", i.naturalWidth / i.naturalHeight); }, true);
