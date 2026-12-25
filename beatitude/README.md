@@ -5,8 +5,9 @@ Static site, no build step. Open `index.html`.
 | File | Purpose |
 |---|---|
 | `index.html` | The site: entrance, Sobre, Criação, Dança, Arquivo, Contacto and project pages |
-| `conteudo.js` | All texts, projects, credits, media lists and the entrance photos |
-| `pauta.js`, `pauta.css` | The staff and its signs |
+| `conteudo.js` | All texts, projects, credits and media lists |
+| `media/f/` | The five cut-out figures (WebP with transparency) that lead to each section |
+| `pauta.js`, `pauta.css` | Only used by the earlier proposals |
 | `comum.js`, `comum.css` | Language switch, galleries and photo viewer |
 | `versoes.html`, `a1.html` to `e1.html` | Earlier proposals, not part of the site |
 
