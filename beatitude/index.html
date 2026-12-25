@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Beatitude, five versions</title>
-<meta name="claude:search" content="Comparison page for five versions of a portfolio site for the dancer and choreographer Beatriz Pereira: The score (A1), The floor (B1), The curtain (C1), The postcards (D1) and Dance can be (E1). Shows them side by side and opens each one working, at desktop or phone size. Design proposals, prototypes, versions.">
+<title>Beatitude, two versions</title>
+<meta name="claude:search" content="Comparison page for two versions of a portfolio site for the dancer and choreographer Beatriz Pereira, both built on a dance notation score: The score in postcards (D1) and Dance can be (E1). Shows them side by side and opens each one working, at desktop or phone size. Design proposals, prototypes, versions.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -38,16 +38,13 @@ h2{font-size:clamp(24px,2.1vw,34px);line-height:1.05;font-weight:800;letter-spac
 @media(max-width:900px){#painel a,#painel a:nth-of-type(-n+2){grid-column:1/-1}}
 @media(max-width:800px){#tamanho,#barra .nome{display:none!important}#barra a{padding:0 11px}}
 </style></head><body>
-<main id="painel"><div class="abre"><h1 id="titulo" tabindex="-1">Five versions for Beatitude</h1><p>The projects, photographs and videos are the same in all five, taken from the current site. What changes is how you enter, move around and look. Each opens as a working site, in Portuguese and English.</p></div></main>
+<main id="painel"><div class="abre"><h1 id="titulo" tabindex="-1">Two versions for Beatitude</h1><p>Both are written on the dance score from the first round: a staff down the middle, her own creations to its right, work danced for others to its left. Each opens as a working site, in Portuguese and English.</p></div></main>
 <div id="sala" hidden><nav id="barra" aria-label="Versions"><a href="#all">See all</a><div id="abas"></div><div id="tamanho"><button id="pc" aria-pressed="true">Computer</button><button id="tm" aria-pressed="false">Phone</button></div></nav><div id="palco"></div></div>
 <script>
 {
 const V = [
- { id: 'a1', nome: 'The score', txt: 'Her years of work written in dance notation. Her own creations sit right of the staff, work danced for others sits left. Scroll through time, or read it from the bottom up, as dancers do.' },
- { id: 'b1', nome: 'The floor', txt: 'A studio floor seen from above, with each project taped down as a pile of photographs. Drag, zoom, or use the floor plan to get around.' },
- { id: 'c1', nome: 'The curtain', txt: 'Every project is a fold of cloth. The folds widen under the pointer, and one opens to fill the stage.' },
- { id: 'd1', nome: 'The postcards', txt: 'A greeting card for each project: photograph in front, text, credits and stamp on the back. Throw one aside to see the next.' },
- { id: 'e1', nome: 'Dance can be…', txt: 'One unfinished sentence, and every project is an answer. The word stretches, and the colour and photograph change with it.' }];
+ { id: 'd1', nome: 'The score in postcards', txt: 'Every project is a postcard laid across the staff, picture on one side and writing on the other. Pick one and it turns over, and the staff becomes the line down its back.' },
+ { id: 'e1', nome: 'Dance can be…', txt: 'The staff finishes one sentence. Scroll, and each answer stretches out from its side of the line while the photograph takes the opposite half.' }];
 const $ = i => document.getElementById(i), palco = $('palco');
 $('painel').insertAdjacentHTML('beforeend', V.map(v => `<a href="#${v.id}"><div class="vista"><img src="img/${v.id}-pc.jpg" width="1440" height="900" alt="${v.nome} on a computer"><img class="tel" src="img/${v.id}-tel.jpg" width="390" height="780" alt="${v.nome} on a phone"></div><h2>${v.id.toUpperCase()} ${v.nome}</h2><p>${v.txt}</p></a>`).join(''));
 $('abas').innerHTML = V.map(v => `<a href="#${v.id}" aria-label="${v.id.toUpperCase()}, ${v.nome}"><b>${v.id.toUpperCase()}</b><span class="nome">${v.nome}</span></a>`).join('');

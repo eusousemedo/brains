@@ -1,17 +1,16 @@
 # Beatitude, portfolio of Beatriz Pereira
 
-Five versions of the same site, sharing one content file.
+Two versions of the same site, both built on a dance notation score and sharing one content file.
 
-| File | Version |
+| File | Purpose |
 |---|---|
 | `index.html` | Comparison page |
-| `a1.html` | The score |
-| `b1.html` | The floor |
-| `c1.html` | The curtain |
-| `d1.html` | The postcards |
+| `d1.html` | The score in postcards |
 | `e1.html` | Dance can be… |
+| `pauta.js`, `pauta.css` | The staff, its signs and the look shared by D1 and E1 |
 | `conteudo.js` | All texts, projects, credits and media lists |
 | `comum.js`, `comum.css` | Shared language switch, galleries and photo viewer |
+| `a1.html`, `b1.html`, `c1.html` | First-round versions, no longer developed |
 
 ## Adding a project
 

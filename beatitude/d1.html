@@ -1,175 +1,257 @@
 <!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8">
-<title>Beatriz Pereira, D1 Os postais</title>
-<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira as a stack of postcards. Each project is a card with a photograph on the front and text, credits, stamp and postmark on the back; visitors throw cards aside, turn them over or pick one from the rack. Greeting card, deck, flip cards.">
+<title>Beatriz Pereira, D1 A partitura em postais</title>
+<meta name="claude:search" content="Portfolio of the dancer and choreographer Beatriz Pereira: a dance notation score written in postcards. The staff runs down the page and becomes the dividing line of every card, picture on one side and writing on the other; cards open, turn over and slide along the staff. Black, white and blue, greeting card, timeline, partitura.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comum.css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css"><link rel="stylesheet" href="pauta.css">
 <style>
-:root{color-scheme:light;--ceu:#86bde8;--azul:#12305e;--vermelho:#d3222a;--estante:112px;--w:min(1000px,calc(100vw - 48px),calc((100vh - 300px)*1.5));--h:calc(var(--w)/1.5)}
-html,body{height:100%;overflow:hidden}
-body{background:var(--ceu);color:var(--azul);font:16px/1.5 "Rethink Sans","Avenir Next",sans-serif}
-h1,h2{font-weight:800;line-height:.96;letter-spacing:-.03em;text-wrap:balance}
-a{text-underline-offset:3px}
-#topo{position:fixed;z-index:6;inset:0 0 auto 0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,2.4vw,34px)}
-#topo a,#topo button{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;text-decoration:none;font-weight:600}
-#topo>a{font-weight:800;font-size:20px;letter-spacing:-.02em}
-#topo :is(a,button):hover{text-decoration:underline}
-#mesa{position:fixed;inset:60px 0 calc(var(--estante) + 66px) 0;display:grid;place-items:center;perspective:2200px}
-.postal{grid-area:1/1;position:relative;width:var(--w);height:var(--h);touch-action:pan-y;transform-style:preserve-3d;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
-.postal.pega{transition:none}
-.postal.topo{cursor:grab}.postal.pega{cursor:grabbing}
-.vira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,.1,.2,1)}
-.postal.verso .vira{transform:rotateY(180deg)}
-.lado{position:absolute;inset:0;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 2px #12305e55,0 16px 30px -14px #12305ea0;overflow:hidden}
+#topo{transition:transform .25s}#topo.sobe:not(:focus-within){transform:translateY(-100%)}
+.partitura{position:relative;overflow-x:clip}
+.partitura>.linhas{position:absolute;inset:0 auto 0 50%;width:var(--pauta);transform:translateX(-50%)}
+.tres{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--pauta) minmax(0,1fr)}
+
+/* Abertura: o ecrã é o verso de um postal e a pauta é a linha do meio */
+#abre{min-height:100vh;min-height:100svh}
+#abre figure{height:100vh;height:100svh;overflow:hidden}
+#abre figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#abre .diz{grid-column:3;display:flex;flex-direction:column;padding:84px var(--m) 48px clamp(16px,2.6vw,40px)}
+#abre .correio{margin-bottom:auto}
+#abre h1{font-size:clamp(46px,7.4vw,124px);margin-top:36px}
+#abre h1 span{display:block;border-bottom:3px solid #000;padding:.12em 0 .1em}
+#abre p{max-width:40ch;margin-top:22px}
+
+.correio{display:flex;justify-content:flex-end;position:relative;height:var(--s,150px);flex:none}
+.selo{position:relative;width:calc(var(--s,150px)*.8);height:var(--s,150px);background:#fff;border:3px dotted var(--azul);outline:0;padding:calc(var(--s,150px)*.07)}
+.selo .sinal{width:100%;height:100%}.selo .sinal path{fill:var(--azul);stroke:var(--azul)}.selo .vazio path{fill:#fff}
+.carimbo{position:absolute;right:calc(var(--s,150px)*.5);top:8%;height:82%;overflow:visible;transform:rotate(-9deg);fill:none;stroke:#000}
+.carimbo text{fill:#000;stroke:none;font:800 23px "Hanken Grotesk",sans-serif;text-anchor:middle}
+
+.lados{border-block:3px solid #000}
+.lados p{padding:22px var(--m)}.lados p:first-child{text-align:right}.lados p:last-child{grid-column:3}
+.lados b{display:block;font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.lados span{display:inline-block;max-width:44ch}
+
+.ano{margin-top:clamp(56px,10vh,110px);align-items:center}
+.ano::before{content:"";grid-column:2;grid-row:1;height:3px;background:#000}
+.ano h2{grid-column:2;grid-row:1;justify-self:center;background:#fff;padding:6px 12px;font-size:clamp(28px,3.4vw,52px)}
+
+/* Cada projeto é um postal aberto: imagem de um lado da linha, escrita do outro */
+.nota{margin-top:clamp(36px,7vh,76px);text-decoration:none;align-items:stretch}
+.nota .sinal{grid-row:1;grid-column:2;width:50%;height:100%;min-height:120px;padding:0 7px}
+.nota.dir .sinal{justify-self:end}
+.nota .foto,.nota .escrita{grid-row:1;align-self:center}
+.nota .foto{padding:0 clamp(16px,2.6vw,40px)}
+.nota.dir .foto{grid-column:3}.nota.dir .escrita{grid-column:1;text-align:right}
+.nota.esq .foto{grid-column:1}.nota.esq .escrita{grid-column:3}
+.nota.esq .cartao{margin-left:auto}
+.escrita{padding:0 clamp(16px,2.6vw,40px)}.nota.dir .escrita{padding-left:var(--m)}.nota.esq .escrita{padding-right:var(--m)}
+.escrita h3{font-size:clamp(28px,3.7vw,62px);margin-bottom:12px;overflow-wrap:break-word}
+.escrita .ex{margin-top:14px;max-width:44ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nota.dir .ex{margin-left:auto}
+.cartao{display:block;width:fit-content;max-width:100%;background:#fff;border:3px solid #000;padding:10px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cartao :is(img,video){display:block;width:auto;max-width:100%;max-height:min(62vh,520px)}
+.cartao.nua{width:min(100%,360px);aspect-ratio:3/2;display:grid;place-items:center}.cartao.nua .sinal{width:34%;height:64%}
+.nota.dir:is(:hover,:focus-visible) .cartao{transform:translateX(-26px) rotate(-1.6deg)}
+.nota.esq:is(:hover,:focus-visible) .cartao{transform:translateX(26px) rotate(1.6deg)}
+.nota:is(:hover,:focus-visible)>.sinal path{fill:var(--azul);stroke:var(--azul)}
+.nota:is(:hover,:focus-visible) h3{color:var(--azul)}
+.fim{height:clamp(60px,10vh,120px)}
+.bloco{position:relative;background:#fff;border-top:3px solid #000;padding:clamp(56px,9vh,110px) var(--m)}
+.bloco h2,#rodape h2{font-size:clamp(38px,6vw,96px);margin-bottom:.45em}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.series a{text-decoration:none}.series .cartao{width:100%}.series img{width:100%!important;max-height:none!important;aspect-ratio:3/4;object-fit:cover}
+.series a:hover .cartao{transform:rotate(-1.4deg)}.series a:hover h3{color:var(--azul)}
+.series h3{font-size:clamp(20px,1.9vw,28px);margin:14px 0 4px;line-height:1.05}
+#rodape{background:var(--azul);color:#fff}
+#rodape .tres::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:3px;background:#fff}
+#rodape .tres>*{padding:clamp(60px,12vh,130px) var(--m) clamp(50px,9vh,100px)}#rodape .tres::before{padding:0}
+#rodape h2{grid-column:1;text-align:right;margin:0;padding-right:0}
+#rodape p{grid-column:3;padding-left:0;align-self:end;font-size:clamp(19px,1.9vw,29px);line-height:1.3}
+#rodape p span{display:block;border-bottom:3px solid #fff;padding:12px 0 8px;overflow-wrap:anywhere}
+
+/* O postal na mão, centrado na pauta */
+#mesa{--w:min(1100px,calc(100vw - 72px),calc((100vh - 196px)*1.5));position:fixed;inset:0;z-index:10;background:#fff;overflow:hidden}
+#mesa>.linhas{position:absolute;inset:0 auto 0 50%;width:var(--pauta);transform:translateX(-50%)}
+#mesa .via{position:absolute;left:50%;width:var(--pauta);height:120px;transform:translateX(-50%);display:block}
+#mesa .via .sinal{width:50%;height:100%;padding:0 7px}#mesa .via .dir{margin-left:auto}#mesa .via .meio{width:100%}
+#mesa .via.antes{top:-76px}#mesa .via.depois{bottom:-20px}
+#mesa .via:hover .sinal path{fill:var(--azul);stroke:var(--azul)}
+.postal{position:absolute;left:50%;top:calc(50% - 14px);width:var(--w);height:calc(var(--w)/1.5);margin:calc(var(--w)/-3) 0 0 calc(var(--w)/-2);perspective:2400px;outline:0}
+.postal.pega{cursor:grabbing}
+.vira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.5,.05,.2,1)}
+.verso .vira{transform:rotateY(180deg)}
+.lado{position:absolute;inset:0;background:#fff;border:3px solid #000;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .tras{transform:rotateY(180deg)}
-.postal:not(.verso) .tras,.postal.verso .frente{pointer-events:none}
-.postal:not(.verso) .tras{visibility:hidden;transition:visibility 0s .4s}.postal.verso .frente{visibility:hidden;transition:visibility 0s .4s}
-.postal.verso .tras,.postal:not(.verso) .frente{transition:visibility 0s}
+.postal:not(.verso) .tras,.verso .frente{visibility:hidden;transition:visibility 0s .4s}
+.frente{cursor:pointer;touch-action:none;display:grid;padding:14px;gap:12px;grid-template-rows:minmax(0,1fr) auto}
+.frente .f{position:relative;overflow:hidden;min-height:0}
+.frente :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.frente .leg{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.frente h2{font-size:calc(var(--w)*.038);outline:0}
+.frente .leg p{text-align:right}
+/* fotografia ao alto: de um lado da linha, título do outro */
+.frente.alta{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;background:var(--linha) 50% 0/3px 100% no-repeat #fff}
+.frente.alta .f{margin:14px}.frente.alta .f .sinal{position:absolute;inset:16% 26%;width:48%;height:68%}
+.frente.alta .leg{flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;padding:calc(var(--w)*.035)}
+.frente.alta .leg p{text-align:left}
+.frente.alta h2{font-size:calc(var(--w)*.064);overflow-wrap:break-word;max-width:100%}.frente.alta.longo h2{font-size:calc(var(--w)*.044)}
+.frente.alta.esq .f{order:0}.frente.alta.dir .f{order:2}
 
-/* Frente: uma fotografia deitada enche o postal; as que estão ao alto ficam lado a lado com o título. */
-.frente{padding:calc(var(--w)*.022);display:flex;gap:calc(var(--w)*.022)}
-.frente .foto{flex:1;position:relative;overflow:hidden;background:var(--c)}
-.frente img,.frente video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.frente.alta .foto{flex:0 0 46%}
-.frente.alta .foto.b{flex:1}
-.frente .cor{flex:1;background:var(--c);color:var(--ct);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--w)*.032)}
-.frente h2{font-size:calc(var(--w)*.062);margin-bottom:.22em;overflow-wrap:break-word}
-.frente .cor.longo h2{font-size:calc(var(--w)*.044)}
-.frente p{font-size:clamp(14px,calc(var(--w)*.019),18px);line-height:1.35}
-.frente .sobre{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:calc(var(--w)*.12) calc(var(--w)*.032) calc(var(--w)*.028);background:linear-gradient(#0000,#000a)}
-
-/* Verso */
-.tras{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fbfcfd}
-.mensagem{padding:calc(var(--w)*.032);overflow:auto;border-right:2px solid var(--azul);margin:calc(var(--w)*.03) 0;padding-block:0;overscroll-behavior:contain}
-.mensagem h2{font-size:clamp(24px,calc(var(--w)*.038),40px);margin-bottom:.5em}
-.mensagem .texto{font-size:16px}
-.morada{position:relative;padding:calc(var(--w)*.03);display:flex;flex-direction:column;overflow:auto}
-.correio{display:flex;justify-content:flex-end;height:calc(var(--w)*.15);flex:none;margin-bottom:calc(var(--w)*.028);position:relative}
-.selo{width:calc(var(--w)*.12);height:calc(var(--w)*.15);padding:calc(var(--w)*.009);background:#fff;
- -webkit-mask:radial-gradient(circle at 50% 50%,#0000 30%,#000 33%) calc(var(--w)*-.005) calc(var(--w)*-.005)/calc(var(--w)*.01) calc(var(--w)*.01),linear-gradient(#000,#000) 50%/calc(100% - var(--w)*.01) calc(100% - var(--w)*.01) no-repeat;
- mask:radial-gradient(circle at 50% 50%,#0000 30%,#000 33%) calc(var(--w)*-.005) calc(var(--w)*-.005)/calc(var(--w)*.01) calc(var(--w)*.01),linear-gradient(#000,#000) 50%/calc(100% - var(--w)*.01) calc(100% - var(--w)*.01) no-repeat}
-.correio{filter:drop-shadow(0 0 1px #12305e) drop-shadow(0 1px 1px #12305e66)}
-.selo img,.selo i{display:block;width:100%;height:100%;object-fit:cover;background:var(--c)}
-.carimbo{position:absolute;right:calc(var(--w)*.075);top:calc(var(--w)*.012);height:calc(var(--w)*.125);width:auto;overflow:visible;transform:rotate(-9deg);fill:none;stroke:var(--vermelho);opacity:.88}
-.carimbo text{fill:var(--vermelho);stroke:none;font:800 21px "Rethink Sans",sans-serif;text-anchor:middle}
-.ficha{gap:0}
-.ficha>div{border-bottom:1.5px solid #12305e66;padding:5px 0}
-.ficha dt{font-size:14px;font-weight:500;line-height:1.3}.ficha dd{font-weight:600;line-height:1.35}
-.local{padding:0 0 8px;font-weight:600;border-bottom:1.5px solid #12305e66;line-height:1.35}
-.imagens{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px}
-.imagens button{position:relative;width:64px;height:64px;overflow:hidden;cursor:zoom-in}
-.imagens img{width:100%;height:100%;object-fit:cover}
-.imagens button:hover{outline:3px solid var(--vermelho)}
-.imagens .v{width:134px}
-.imagens .v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:12px solid #0000;border-left:20px solid #fff;border-right:0;filter:drop-shadow(0 1px 3px #000)}
-
-#maos{position:fixed;z-index:6;inset:auto 0 var(--estante) 0;height:66px;display:flex;justify-content:center;align-items:center;gap:8px}
-#maos button{min-height:46px;padding:0 20px;font-weight:600;background:var(--azul);color:#fff}
-#maos button:hover{background:#000}
-#maos .meio{background:var(--vermelho)}
-#estante{position:fixed;z-index:6;inset:auto 0 0 0;height:var(--estante);display:flex;gap:7px;align-items:flex-end;overflow-x:auto;overflow-y:hidden;padding:16px clamp(12px,2.4vw,34px) 0;background:var(--azul);scrollbar-width:thin;scrollbar-color:#fff6 #0000}
-#estante button{flex:1 0 82px;max-width:130px;height:78px;overflow:hidden;background:var(--c);transition:height .2s;color:var(--ct);font-weight:800;font-size:15px;line-height:1.05;border:3px solid #fff;border-bottom:0}
-#estante img{width:100%;height:100%;object-fit:cover}
-#estante button:hover{height:86px}
-#estante [aria-current]{height:94px;border-color:var(--vermelho)}
-#estante button:focus-visible{outline-color:#fff;outline-offset:-6px}
+.tras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--linha) 50% 0/3px 100% no-repeat #fff}
+.msg,.mor{overflow:auto;overscroll-behavior:contain;padding:calc(var(--w)*.034);outline-offset:-6px}
+.msg h2{font-size:clamp(26px,calc(var(--w)*.044),50px);margin-bottom:.5em;overflow-wrap:break-word}
+.msg .texto{font-size:16.5px}
+.mor{--s:calc(var(--w)*.15);display:flex;flex-direction:column}
+.linhas-morada{margin-top:22px}
+.linhas-morada>*{border-bottom:2px solid #000;padding:7px 0 5px;line-height:1.35}
+.linhas-morada dl{display:contents}.linhas-morada .ficha>div{border-bottom:2px solid #000;padding:7px 0 5px}
+.linhas-morada dd{overflow-wrap:anywhere}
+.imagens{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.imagens button{position:relative;height:84px;overflow:hidden;cursor:zoom-in}
+.imagens img{height:100%;width:auto}
+.imagens button:hover{outline:3px solid var(--azul)}
+.imagens .v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:13px solid #0000;border-left:22px solid #fff;border-right:0;filter:drop-shadow(0 1px 3px #000)}
+#maos{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
 
 @media(max-width:760px){
- :root{--estante:84px;--w:min(calc(100vw - 32px),calc((100dvh - 230px)*.7));--h:min(calc(var(--w)*1.46),calc(100dvh - 222px))}
- .frente,.frente.alta{flex-direction:column;padding:12px;gap:12px}
- .frente.alta .foto{flex:1 1 60%}.frente.alta .foto.b{display:none}
- .frente .cor{flex:0 0 auto;padding:14px}
- .frente h2,.frente .cor.longo h2{font-size:clamp(24px,8vw,34px)}.frente .sobre{padding:90px 14px 14px}
- .tras{display:block;overflow:auto}
- .mensagem,.morada{overflow:visible;border:0;margin:0;padding:16px}
- .mensagem{border-bottom:2px solid var(--azul);padding-top:20px}
- .correio{height:104px}.selo{width:84px;height:104px;padding:6px;mask:none;-webkit-mask:none}.carimbo{height:88px;right:56px;top:8px}
- #topo{padding:0 8px}#topo a,#topo button{padding:0 6px;font-size:15px}#topo>a{font-size:17px}
- #estante{padding-top:12px}#estante button{flex-basis:62px;height:58px;font-size:12px}#estante button:hover{height:62px}#estante [aria-current]{height:70px}
- #maos button{padding:0 16px}
+ .partitura>.linhas{left:var(--m);transform:none}
+ .partitura .tres{grid-template-columns:var(--pauta) minmax(0,1fr);padding-left:var(--m)}
+ #abre{align-content:start}
+ #abre figure{grid-column:2;height:50svh}
+ #abre .diz{grid-column:2;padding:18px var(--m) 26px 14px;--s:84px}
+ #abre h1{font-size:13.4vw;margin-top:14px}#abre p{margin-top:16px}
+ .lados p,.lados p:first-child,.lados p:last-child{grid-column:2;text-align:left;padding:14px var(--m) 14px 14px}
+ .lados{border:0}
+ .ano::before{grid-column:1}.ano h2{grid-column:2;justify-self:start;padding:0 14px;font-size:34px}
+ .nota .sinal{grid-column:1;grid-row:1/3;padding:0 4px}
+ .nota.dir .foto,.nota.esq .foto{grid-column:2;grid-row:1;padding:0 var(--m) 0 14px}
+ .nota.dir .escrita,.nota.esq .escrita{grid-column:2;grid-row:2;text-align:left;padding:14px var(--m) 0 14px}
+ .nota.dir .ex{margin-left:0}.nota.esq .cartao{margin-left:0}
+ .cartao{padding:7px}.nota.dir:is(:hover,:focus-visible) .cartao,.nota.esq:is(:hover,:focus-visible) .cartao{transform:none}
+ .series{grid-template-columns:1fr 1fr;gap:18px 12px}
+ #rodape .tres{grid-template-columns:minmax(0,1fr);padding:50px var(--m)}#rodape .tres>*{padding:0;grid-column:1;text-align:left}#rodape .tres::before{display:none}#rodape p{margin-top:24px}
+ .aberto #topo{background:#fff}
+ #mesa{--w:calc(100vw - 28px)}
+ .postal{top:62px;height:calc(100vh - 146px);height:calc(100dvh - 146px);margin-top:0}
+ #mesa>.linhas,#mesa .via{width:120px}#mesa .via.antes{display:none}#mesa .via.depois{height:96px;bottom:-10px}
+ .frente{padding:10px}.frente .leg,.frente.alta .leg{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:2px 2px 4px}.frente .leg p{text-align:left}
+ .frente h2,.frente.alta h2,.frente.alta.longo h2{font-size:clamp(26px,8.6vw,38px)}.frente.alta.longo h2{font-size:26px}
+ .frente.alta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);background:#fff;padding:10px;gap:12px}.frente.alta .f{margin:0;order:0!important}
+ .tras{display:block;overflow:auto;background:#fff}
+ .msg,.mor{overflow:visible;padding:18px 16px}.mor{border-top:3px solid #000;--s:104px}
+ #maos{bottom:14px;gap:6px}
 }
-@media(prefers-reduced-motion:reduce){.postal,.vira,#estante button{transition:none}}
+@media(prefers-reduced-motion:reduce){.vira,.cartao{transition:none}}
 </style></head><body>
 <header id="topo"></header>
-<main id="mesa" aria-live="polite"></main>
-<div id="maos"></div>
-<nav id="estante"></nav>
-<script src="conteudo.js"></script><script src="comum.js"></script>
+<main id="m"></main>
+<section id="mesa" hidden></section>
+<script src="conteudo.js"></script><script src="comum.js"></script><script src="pauta.js"></script>
 <script>
 {
-const $ = i => document.getElementById(i), mesa = $("mesa");
-/* O primeiro postal é a apresentação e o último o contacto. Os outros vêm de conteudo.js. */
-const OLA = { id: "sobre", cor: "#12305e" }, ADEUS = { id: "contacto", cor: "#d3222a" };
-const monte = [OLA, ...projetos, ADEUS];
-const TORTO = [0, -2.6, 3.4, -5.2];
-let i = 0, verso = false;
-const alta = new Map();
-const mede = p => { const c = p === OLA ? "hugo-4" : p === ADEUS ? "hugo-3" : capa(p); if (!c || alta.has(c)) return Promise.resolve(alta.get(c)); return new Promise(r => { const g = new Image(); g.onload = () => { alta.set(c, g.naturalHeight > g.naturalWidth); r(); }; g.onerror = r; g.src = `media/g/${c}.jpg`; }); };
-const pt = () => lingua === "pt";
+const $ = i => document.getElementById(i), m = $("m"), mesa = $("mesa"), topo = $("topo");
+const SOBRE = { id: "sobre", grupo: "criacao", capa: "hugo-4" }, CONTACTO = { id: "contacto", grupo: "danca", capa: "hugo-3" };
+const monte = [SOBRE, ...palco, ...series, CONTACTO];
+const capaDe = p => p.capa || capa(p);
+const nome = p => p === SOBRE ? t(U.sobre) : p === CONTACTO ? t(U.contacto) : p.titulo;
+const carimbo = a => `<svg class="carimbo" viewBox="0 0 230 120" aria-hidden="true"><g stroke-width="4"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="40"/><path d="M118 32q14-12 28 0t28 0 28 0 28 0M121 51q14-12 28 0t28 0 28 0 28 0M121 70q14-12 28 0t28 0 28 0 28 0M118 89q14-12 28 0t28 0 28 0 28 0"/></g><text x="60" y="68">${a}</text></svg>`;
+const correio = (p, a) => `<div class="correio" aria-hidden="true"><div class="selo">${sinal(p)}</div>${carimbo(a)}</div>`;
+const HOJE = new Date().getFullYear();
 
+function cabeca() {
+  topo.innerHTML = `${rota() ? `<a href="#">${PESSOA.nome}</a>` : "<span></span>"}<nav><a href="#sobre">${t(U.sobre)}</a><a href="#contacto">${t(U.contacto)}</a><button data-lingua>${t(U.outra)}</button></nav>`;
+}
+function partitura() {
+  let ano = 0; const l = pt();
+  const notas = palco.map(p => {
+    const c = capa(p), h = p.ano !== ano ? `<div class="ano tres"><h2>${p.ano}</h2></div>` : ""; ano = p.ano;
+    return h + `<a class="nota tres ${lado(p)}" href="#${p.id}" data-id="${p.id}">${sinal(p)}<div class="foto"><span class="cartao${c ? "" : " nua"}">${curto(p) || (c ? img(c, "g", "", 'loading="lazy"') : sinal(p))}</span></div><div class="escrita"><h3>${p.titulo}</h3><p>${legenda(p)}</p>${p.texto ? `<p class="ex">${t(p.texto).split("\n")[0]}</p>` : ""}</div></a>`;
+  }).join("");
+  m.innerHTML = `<div class="partitura"><div class="linhas"></div><section id="abre" class="tres"><figure>${img("equinox-3", "g", l ? "Beatriz Pereira a dançar, com a saia em movimento" : "Beatriz Pereira dancing, her skirt in motion")}</figure><div class="diz">${correio(SOBRE, HOJE)}<h1><span>Beatriz</span><span>Pereira</span></h1><p>${l ? "Bailarina e coreógrafa. Uma partitura de dança escrita em postais: escolha um e vire-o." : "Dancer and choreographer. A dance score written in postcards: pick one and turn it over."}</p></div></section>
+  <section class="lados tres"><p><b>${l ? "Dança" : "Dance"}</b><span>${l ? "Postais à esquerda da linha: o trabalho como intérprete." : "Postcards left of the line: work as a performer."}</span></p><p><b>${l ? "Criação" : "Creation"}</b><span>${l ? "Postais à direita: as peças de criação própria." : "Postcards to the right: self-authored pieces."}</span></p></section>
+  ${notas}<div class="fim"></div></div>
+  <section class="bloco"><h2>${t(U.fotografia)}</h2><div class="series">${series.map(p => `<a href="#${p.id}" data-id="${p.id}"><span class="cartao">${img(capa(p), "g", "", 'loading="lazy"')}</span><h3>${p.titulo}</h3><p>${[p.com, p.ano].filter(Boolean).join(", ")}</p></a>`).join("")}</div></section>
+  <section class="bloco" style="border:0;padding-top:0"><h2>${t(U.arquivo)}</h2><div class="galeria" style="--alt:clamp(140px,24vh,240px)">${ARQUIVO.map(a => `<button data-ver="arquivo:${a}" aria-label="${l ? "Ampliar fotografia do arquivo" : "Enlarge archive photograph"}">${img(a, "p", "", 'loading="lazy"')}</button>`).join("")}</div></section>
+  <footer id="rodape"><div class="tres"><h2>${l ? "Vamos dançar?" : "Shall we dance?"}</h2><p><span>${PESSOA.nome}</span><span>${email()}</span><span>${instagram()}</span></p></div></footer>`;
+}
+
+/* A orientação da fotografia decide o desenho da frente. */
+const alta = new Map();
+const mede = p => { const c = capaDe(p); if (!c || alta.has(c)) return Promise.resolve(); return new Promise(r => { const g = new Image(); g.onload = () => { alta.set(c, g.naturalHeight > g.naturalWidth); r(); }; g.onerror = r; g.src = `media/g/${c}.jpg`; }); };
 function frente(p) {
-  if (p === OLA) return `<div class="lado frente"><div class="foto">${img("hugo-4", "g", PESSOA.nome)}<div class="sobre"><h2>${pt() ? "Olá, sou a Beatriz." : "Hello, I'm Beatriz."}</h2><p>${pt() ? "Danço, crio e coreografo. Vire o postal para me conhecer, ou passe ao seguinte para ver o trabalho." : "I dance, create and choreograph. Turn the card over to meet me, or move on to see the work."}</p></div></div></div>`;
-  if (p === ADEUS) return `<div class="lado frente"><div class="foto">${img("hugo-3", "g", PESSOA.nome)}<div class="sobre"><h2>${pt() ? "Agora escreva-me." : "Now write to me."}</h2><p>${pt() ? "O contacto está no verso." : "My contact is on the back."}</p></div></div></div>`;
-  const f = fotos(p), c = capa(p), v = curto(p), tit = `<h2>${p.titulo}</h2><p>${[p.com || t(p.tipo), p.ano].filter(Boolean).join(", ")}</p>`, bloco = `<div class="cor${p.titulo.length > 16 ? " longo" : ""}">${tit}</div>`;
-  if (!c) return `<div class="lado frente">${bloco}</div>`;
-  if (alta.get(c)) return `<div class="lado frente alta"><div class="foto">${img(c, "g", p.titulo)}</div>${bloco}</div>`;
-  return `<div class="lado frente"><div class="foto">${v || img(c, "g", p.titulo)}<div class="sobre">${tit}</div></div></div>`;
+  const c = capaDe(p), l = pt();
+  const leg = p === SOBRE ? [l ? "Olá, sou a Beatriz." : "Hello, I'm Beatriz.", l ? "Danço, crio e coreografo." : "I dance, create and choreograph."] : p === CONTACTO ? [l ? "Agora escreva-me." : "Now write to me.", l ? "O contacto está no verso." : "My contact is on the back."] : [p.titulo, [legenda(p), p.ano].filter(Boolean).join(", ")];
+  const v = p.media ? curto(p) : "", al = !c || alta.get(c);
+  return `<div class="lado frente ${al ? `alta ${lado(p) === "dir" ? "dir" : "esq"}` : ""}${leg[0].length > 18 ? " longo" : ""}"><div class="f">${al ? (c ? img(c, "g", leg[0]) : sinal(p)) : v || img(c, "g", leg[0])}</div><div class="leg"><h2>${leg[0]}</h2><p>${leg[1]}</p></div></div>`;
 }
-const carimbo = (a, b) => `<svg class="carimbo" viewBox="0 0 230 120" aria-hidden="true"><g stroke-width="3.5"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="40"/><path d="M118 32q14-12 28 0t28 0 28 0 28 0M121 51q14-12 28 0t28 0 28 0 28 0M121 70q14-12 28 0t28 0 28 0 28 0M118 89q14-12 28 0t28 0 28 0 28 0"/></g><text x="60" y="67">${a}</text></svg>`;
-const correio = (s, a) => `<div class="correio">${carimbo(a)}<div class="selo">${s ? img(s, "p") : "<i></i>"}</div></div>`;
 function tras(p) {
-  if (p === OLA) return `<div class="lado tras"><div class="mensagem" tabindex="0"><h2>${PESSOA.nome}</h2><div class="texto">${paragrafos(PESSOA.bio)}</div></div><div class="morada">${correio(PESSOA.retrato, new Date().getFullYear())}<dl class="ficha"><div><dt>Email</dt><dd style="overflow-wrap:anywhere">${email()}</dd></div><div><dt>Instagram</dt><dd>${instagram()}</dd></div></dl></div></div>`;
-  if (p === ADEUS) return `<div class="lado tras"><div class="mensagem"><h2>${pt() ? "Vamos fazer alguma coisa juntos?" : "Shall we make something together?"}</h2><div class="texto">${paragrafos(PESSOA.criacao)}</div></div><div class="morada">${correio(PESSOA.retrato2, new Date().getFullYear())}<dl class="ficha"><div><dt>${pt() ? "Para" : "To"}</dt><dd>${PESSOA.nome}</dd></div><div><dt>Email</dt><dd style="overflow-wrap:anywhere">${email()}</dd></div><div><dt>Instagram</dt><dd>${instagram()}</dd></div></dl></div></div>`;
-  const f = fotos(p), texto = paragrafos(p.texto);
-  const im = p.media?.length ? `<div class="imagens">${p.media.map(m => m.video ? `<button class="v" data-ver="${p.id}:${m.video}" aria-label="${pt() ? "Ver o vídeo" : "Watch the video"}">${img(m.capa, "p")}</button>` : `<button data-ver="${p.id}:${m}" aria-label="${pt() ? "Ampliar fotografia" : "Enlarge photograph"}">${img(m, "p")}</button>`).join("")}</div>` : `<p style="margin-top:14px">${t(U.embreve)}</p>`;
-  const local = [legenda(p), t(p.onde)].filter(Boolean).join("<br>");
-  return `<div class="lado tras" style="--c:${cor(p)}"><div class="mensagem" tabindex="0"><h2>${p.titulo}</h2>${texto ? `<div class="texto">${texto}</div>` : ""}${im}</div><div class="morada" tabindex="0">${correio(f[1] || f[0], p.ano)}${local ? `<p class="local">${local}</p>` : ""}${insta(p).replace("<p>", '<p class="local" style="padding-top:8px">')}${ficha(p)}</div></div>`;
+  const l = pt(), contactos = `<div>${email()}</div><div>${instagram()}</div>`;
+  if (p === SOBRE) return `<div class="lado tras"><div class="msg" tabindex="0"><h2>${PESSOA.nome}</h2><div class="texto">${paragrafos(PESSOA.bio)}</div></div><div class="mor">${correio(p, HOJE)}<div class="linhas-morada">${contactos}</div><div class="texto" style="margin-top:24px"><p>${t(PESSOA.criacao)}</p><p>${t(PESSOA.danca)}</p></div></div></div>`;
+  if (p === CONTACTO) return `<div class="lado tras"><div class="msg"><h2>${l ? "Vamos fazer alguma coisa juntos?" : "Shall we make something together?"}</h2></div><div class="mor">${correio(p, HOJE)}<div class="linhas-morada" style="font-size:clamp(17px,calc(var(--w)*.022),24px)"><div>${PESSOA.nome}</div>${contactos}</div></div></div>`;
+  const im = p.media?.length ? `<div class="imagens">${p.media.map((x, i) => `<button${x.video ? ' class="v"' : ""} data-ver="${p.id}:${x.video || x}" aria-label="${x.video ? (l ? "Ver o vídeo" : "Watch the video") : `${l ? "Ampliar fotografia" : "Enlarge photograph"} ${i + 1}`}">${img(x.video ? x.capa : x, "p")}</button>`).join("")}</div>` : `<p style="margin-top:16px">${t(U.embreve)}</p>`;
+  const morada = [legenda(p), t(p.onde)].filter(Boolean).map(x => `<p><b>${x}</b></p>`).join("");
+  return `<div class="lado tras"><div class="msg" tabindex="0"><h2>${p.titulo}</h2>${p.texto ? `<div class="texto">${paragrafos(p.texto)}</div>` : ""}${im}</div><div class="mor" tabindex="0">${correio(p, p.ano)}<div class="linhas-morada">${morada}${insta(p)}${ficha(p)}</div></div></div>`;
 }
-const vars = p => `--c:${cor(p)};--ct:${sobreCor(p)}`;
-let vez = 0;
-async function mostra() {
-  const n = ++vez, l = [0, 1, 2, 3].map(k => monte[(i + k) % monte.length]);
-  await Promise.all(l.map(mede)); if (n !== vez) return;
-  mesa.innerHTML = l.map((p, k) => `<article class="postal${k ? "" : " topo"}${!k && verso ? " verso" : ""}" ${k ? 'aria-hidden="true" inert' : ""} style="z-index:${9 - k};--r:${TORTO[k]}deg;--x:${[0, 10, -14, 18][k]}px;--y:${[0, 6, 4, -4][k]}px;${vars(p)}"><div class="vira">${frente(p)}${k ? "" : tras(p)}</div></article>`).join("");
-  desenha();
+let atual = null, vez = 0;
+const viraTxt = v => v ? (pt() ? "Ver a frente" : "See the front") : (pt() ? "Virar" : "Turn over");
+function vira(v) {
+  const c = mesa.querySelector(".postal"); if (!c) return; c.classList.toggle("verso", v);
+  const s = c.classList.contains("verso"); c.querySelector(".frente").inert = !s ? false : true; c.querySelector(".tras").inert = !s;
+  $("maos").querySelector("[data-vira]").textContent = viraTxt(s);
 }
-function desenha() {
-  const p = monte[i];
-  $("topo").innerHTML = `<a href="#sobre">${PESSOA.nome}</a><nav><a href="#contacto">${t(U.contacto)}</a><button data-lingua>${t(U.outra)}</button></nav>`;
-  $("maos").innerHTML = `<button data-a="-1">${t(U.anterior)}</button><button class="meio" data-a="v">${verso ? (pt() ? "Ver a frente" : "See the front") : (pt() ? "Virar o postal" : "Turn it over")}</button><button data-a="1">${t(U.seguinte)}</button>`;
-  const e = $("estante"); e.setAttribute("aria-label", pt() ? "Todos os postais" : "All postcards");
-  e.innerHTML = monte.map(q => { const c = q === OLA ? "hugo-4" : q === ADEUS ? "hugo-3" : capa(q), nome = q === OLA ? t(U.sobre) : q === ADEUS ? t(U.contacto) : q.titulo; return `<button data-p="${q.id}" title="${nome}" aria-label="${nome}" style="${vars(q)}"${q === p ? ' aria-current="true"' : ""}>${c ? img(c, "p", "", 'loading="lazy"') : nome}</button>`; }).join("");
-  const a = e.querySelector("[aria-current]"); e.scrollLeft = a.offsetLeft - e.clientWidth / 2 + a.clientWidth / 2;
+/* de: retângulo do postal na partitura; sentido: 1 desce na pauta, -1 sobe */
+async function abre(p, { de = null, sentido = 0, verso = false } = {}) {
+  const n = ++vez; await mede(p); if (n !== vez) return;
+  const i = monte.indexOf(p), a = monte[i - 1], s = monte[i + 1], via = (q, k, r) => q ? `<a class="via ${k}" href="#${q.id}" aria-label="${r}: ${nome(q)}" title="${nome(q)}" tabindex="-1">${sinal(q, lado(q))}</a>` : "";
+  mesa.hidden = false; m.inert = true; document.documentElement.style.overflow = "hidden";
+  mesa.innerHTML = `<div class="linhas"></div>${via(a, "antes", t(U.anterior))}${via(s, "depois", t(U.seguinte))}<article class="postal" tabindex="-1" aria-label="${nome(p)}"><div class="vira">${frente(p)}${tras(p)}</div></article><div id="maos">${a ? `<a class="botao" href="#${a.id}">${t(U.anterior)}</a>` : ""}<button class="botao sim" data-vira></button>${s ? `<a class="botao" href="#${s.id}">${t(U.seguinte)}</a>` : ""}</div>`;
+  const c = mesa.querySelector(".postal"); vira(verso); c.focus({ preventScroll: true });
+  if (!calmo && de) {
+    const r = c.getBoundingClientRect();
+    c.animate([{ transform: `translate(${de.left + de.width / 2 - r.left - r.width / 2}px,${de.top + de.height / 2 - r.top - r.height / 2}px) scale(${de.width / r.width})` }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.4,0,.1,1)" });
+  } else if (!calmo && sentido) c.animate([{ transform: `translateY(${sentido * 100}vh)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" });
+  if (de) { if (calmo) vira(true); else requestAnimationFrame(() => requestAnimationFrame(() => { if (n === vez) vira(true); })); }
 }
-function vira() {
-  verso = !verso; mesa.querySelector(".topo").classList.toggle("verso", verso);
-  const b = $("maos").querySelector(".meio"); b.textContent = verso ? (pt() ? "Ver a frente" : "See the front") : (pt() ? "Virar o postal" : "Turn it over");
+function fecha(p) {
+  vez++; mesa.hidden = true; mesa.replaceChildren(); m.inert = false; document.documentElement.style.overflow = "";
+  const n = p && m.querySelector(`[data-id="${p.id}"]`); if (!n) return;
+  const r = n.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) n.scrollIntoView({ block: "center" }); n.focus({ preventScroll: true });
 }
-let ocupado = false;
-function passa(d, dir = d > 0 ? -1 : 1) {
-  if (ocupado) return;
-  const novo = monte[(i + d + monte.length) % monte.length], c = mesa.querySelector(".topo");
-  const vaiPara = () => { ocupado = false; vai(novo.id); };
-  if (calmo || !c) return vaiPara();
-  ocupado = true; c.style.setProperty("--x", dir * innerWidth + "px"); c.style.setProperty("--r", dir * 22 + "deg"); setTimeout(vaiPara, 260);
+let clicado = null;
+m.addEventListener("click", e => { const n = e.target.closest("[data-id]"); clicado = n ? n.querySelector(".cartao").getBoundingClientRect() : null; });
+const acha = () => { const r = rota(); return monte.find(p => p.id === r) || null; };
+function mostra() {
+  const p = acha(), antes = atual; atual = p; cabeca(); document.body.classList.toggle("aberto", !!p); topo.classList.remove("sobe");
+  if (!p) { if (antes) fecha(antes); return; }
+  const sent = antes ? Math.sign(monte.indexOf(p) - monte.indexOf(antes)) : 0;
+  abre(p, { de: antes ? null : clicado, sentido: sent, verso: !clicado && !antes && p === CONTACTO }); clicado = null;
 }
-/* Atirar o postal com o dedo ou o rato; um toque simples vira-o. */
+const passa = d => { const q = monte[monte.indexOf(atual) + d]; if (q) vai(q.id); };
+/* A frente arrasta-se ao longo da pauta; um toque vira o postal. */
 let g = null;
-mesa.addEventListener("pointerdown", e => { const c = e.target.closest(".topo"); if (!c || e.button || e.target.closest("a,button") || ocupado) return; g = { c, x: e.clientX, y: e.clientY, d: 0, id: e.pointerId }; });
-addEventListener("pointermove", e => { if (!g || e.pointerId !== g.id) return; g.d = e.clientX - g.x; if (Math.abs(g.d) > 8 && !(verso && e.pointerType === "mouse")) { g.mexeu = true; g.c.classList.add("pega"); g.c.style.setProperty("--x", g.d + "px"); g.c.style.setProperty("--r", g.d / 40 + "deg"); } });
-addEventListener("pointerup", e => { if (!g || e.pointerId !== g.id) return; const { c, d, mexeu, y } = g; g = null; c.classList.remove("pega"); if (mexeu && Math.abs(d) > Math.min(120, innerWidth * .2)) return passa(d < 0 ? 1 : -1, Math.sign(d)); c.style.setProperty("--x", "0px"); c.style.setProperty("--r", "0deg"); if (!mexeu && Math.abs(d) < 5 && Math.abs(e.clientY - y) < 8 && !verso) vira(); });
-addEventListener("pointercancel", () => { if (!g) return; g.c.classList.remove("pega"); g.c.style.setProperty("--x", "0px"); g.c.style.setProperty("--r", "0deg"); g = null; });
-document.addEventListener("click", e => {
-  const a = e.target.closest("[data-a]"), p = e.target.closest("[data-p]");
-  if (a) { const k = a.dataset.a; k === "v" ? vira() : passa(+k); }
-  if (p) vai(p.dataset.p);
+mesa.addEventListener("click", e => { if (e.target.closest("[data-vira]")) vira(); });
+mesa.addEventListener("pointerdown", e => { const f = e.target.closest(".frente"); if (f && !e.button) g = { c: f.closest(".postal"), y: e.clientY, x: e.clientX, id: e.pointerId, d: 0 }; });
+addEventListener("pointermove", e => { if (g && e.pointerId === g.id) { g.d = e.clientY - g.y; if (Math.abs(g.d) > 6) { g.c.classList.add("pega"); g.c.style.transform = `translateY(${g.d}px)`; } } });
+addEventListener("pointerup", e => {
+  if (!g || e.pointerId !== g.id) return; const { c, d, x } = g; g = null; c.classList.remove("pega");
+  const k = d < 0 ? 1 : -1; if (Math.abs(d) > 90 && monte[monte.indexOf(atual) + k]) return passa(k);
+  c.style.transform = ""; if (Math.abs(d) < 6 && Math.abs(e.clientX - x) < 6) vira();
 });
-addEventListener("keydown", e => { if (visor.open) return; if (e.key === "ArrowRight") passa(1); if (e.key === "ArrowLeft") passa(-1); if (e.key === "Escape" && verso) vira(); });
-function leRota() { const r = rota(), k = monte.findIndex(p => p.id === r); i = k < 0 ? 0 : k; verso = r === "contacto"; const foco = document.activeElement?.closest?.("[data-a],[data-p]")?.dataset; mostra().then(() => { if (foco) (document.querySelector(foco.a ? `[data-a="${foco.a}"]` : `[data-p="${foco.p}"]`))?.focus({ preventScroll: true }); }); }
-addEventListener("hashchange", leRota);
-addEventListener("lingua", () => mostra().then(() => document.querySelector("[data-lingua]").focus()));
-leRota();
+addEventListener("pointercancel", () => { if (g) { g.c.style.transform = ""; g = null; } });
+addEventListener("keydown", e => {
+  if (!atual || visor.open || e.target.tagName === "VIDEO") return;
+  if (e.key === "Escape") vai("");
+  if (e.key === "ArrowRight" || e.key === "ArrowDown" && !e.target.closest(".msg,.mor")) { e.preventDefault(); passa(1); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp" && !e.target.closest(".msg,.mor")) { e.preventDefault(); passa(-1); }
+  if (e.key === " " && e.target.classList.contains("postal")) { e.preventDefault(); vira(); }
+});
+addEventListener("hashchange", mostra);
+addEventListener("lingua", () => { const y = scrollY, v = !!mesa.querySelector(".verso"); partitura(); scrollTo(0, y); cabeca(); topo.querySelector("[data-lingua]").focus(); if (atual) abre(atual, { verso: v }).then(() => topo.querySelector("[data-lingua]").focus()); });
+/* O menu sai do caminho ao descer e volta ao subir. */
+let yAntes = 0;
+addEventListener("scroll", () => { const y = scrollY; if (!atual && Math.abs(y - yAntes) > 6) topo.classList.toggle("sobe", y > yAntes && y > 200); yAntes = y; }, { passive: true });
+partitura(); mostra();
 }
 </script></body></html>

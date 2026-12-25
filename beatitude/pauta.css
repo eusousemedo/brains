@@ -1,0 +1,24 @@
+/* A pauta: aspeto e peças comuns ao D1 e ao E1, vindos do A1. */
+:root{color-scheme:light;--azul:#0033ff;--pauta:min(17vw,250px);--m:clamp(16px,3vw,48px);--linha:linear-gradient(#000,#000)}
+body{background:#fff;color:#000;font:17px/1.5 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+a{text-underline-offset:4px}
+#topo{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:0 var(--m);pointer-events:none;font-weight:600}
+#topo>*{pointer-events:auto}
+#topo a,#topo button{display:inline-flex;align-items:center;min-height:52px;padding:0 10px;text-decoration:none;background:#fff}
+#topo a:hover,#topo button:hover{color:var(--azul)}
+#topo>a{margin-left:-10px;font-weight:800}
+#topo nav{display:flex;margin-right:-10px}
+.linhas{background:var(--linha) 0 0/3px 100% no-repeat,var(--linha) 50% 0/3px 100% no-repeat,var(--linha) 100% 0/3px 100% no-repeat}
+.sinal{display:block;overflow:visible}
+.sinal path{fill:#000;stroke:#000;stroke-width:3;vector-effect:non-scaling-stroke;transition:fill .15s,stroke .15s}
+.sinal.vazio path{fill:#fff}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-weight:600;text-decoration:none;background:#fff;border:3px solid #000}
+.botao:hover{background:#000;color:#fff}
+.botao.sim{background:var(--azul);border-color:var(--azul);color:#fff}.botao.sim:hover{background:#000;border-color:#000}
+@media(max-width:760px){
+ :root{--pauta:64px}
+ #topo a,#topo button{padding:0 7px;font-size:15px}
+ #topo>a{margin-left:-7px}#topo nav{margin-right:-7px}
+ .botao{padding:0 14px}
+}
