@@ -27,3 +27,4 @@ To view it locally, run `python3 -m http.server` in this folder and open http://
 - `servidor/video.js` responde aos pedidos parciais de vídeo, sem os quais o iPhone e o Safari não os tocam.
 - Cada vídeo tem de ter menos de 25 MB.
 - Para atualizar, dentro desta pasta: `npx wrangler deploy`.
+- **Escondido dos motores de busca:** `_headers` envia `noindex` em tudo. Quando a Beatriz aprovar, apagar esse ficheiro e atualizar o site.
