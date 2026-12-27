@@ -17,8 +17,6 @@ h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.025em}
 /* O eixo muda de secção para secção: a criação abre espaço à direita, a dança à esquerda. */
 body{--eixo:36%}body[data-lado=esq]{--eixo:64%}body[data-lado=inicio]{--eixo:60%}body[data-lado=meio]{--eixo:42%}
 #pauta{position:fixed;z-index:0;inset:0 auto 0 var(--eixo);width:var(--pauta);transform:translateX(-50%);transition:left .7s cubic-bezier(.5,0,.1,1)}
-/* Um só sinal, que se move pela pauta até ao que se está a ver. */
-#marca{position:absolute;top:0;left:0;width:8px;margin-left:-4px;height:100px;background:var(--azul);transform-origin:0 0;will-change:transform}
 #m{position:relative;z-index:1}
 .tres{display:grid;grid-template-columns:calc(var(--eixo) - var(--pauta)/2) var(--pauta) minmax(0,1fr)}
 :focus-visible{outline-color:var(--azul)}
@@ -126,7 +124,7 @@ body{--eixo:36%}body[data-lado=esq]{--eixo:64%}body[data-lado=inicio]{--eixo:60%
 
 @media(max-width:760px){
  :root{--topo:52px;--pauta:40px}
- #pauta{left:var(--m);transform:none}#marca{width:6px;margin-left:-3px}
+ #pauta{left:var(--m);transform:none}
  #topo{padding:0 var(--m)}#topo nav a:not(.menu){display:none}#topo .menu{display:inline-flex}
  #topo nav :is(a,button),#topo>a{font-size:16px}
  .tres{grid-template-columns:var(--pauta) minmax(0,1fr);padding-left:var(--m)}
@@ -157,7 +155,7 @@ body{--eixo:36%}body[data-lado=esq]{--eixo:64%}body[data-lado=inicio]{--eixo:60%
 @media(max-width:760px){.indice .d{margin-top:10px}.indice .e{padding-bottom:10px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){#pauta{transition:none}#janela .nova{animation:none}}
 </style></head><body>
-<div id="pauta" class="linhas"><div id="marca"></div></div>
+<div id="pauta" class="linhas"></div>
 <header id="topo"></header>
 <main id="m"></main>
 <footer id="fundo"></footer>
@@ -218,42 +216,13 @@ function moldura(r) {
   fundo.innerHTML = `${instagram()}${email()}<button data-cima>${pt() ? "Voltar ao topo" : "Back to top"}</button>`;
   document.title = [p ? p.titulo : U[r] ? t(U[r]) : "", PESSOA.marca, PESSOA.nome].filter(Boolean).join(", ");
 }
-/* O sinal: à esquerda para a dança, à direita para a criação, ao centro para o resto.
-   Segue o rato ou o teclado; sem eles, o que estiver a meio do ecrã. A altura é a do que acompanha. */
-const marca = $("marca"), pauta = $("pauta"), LADOS = { esq: .25, meio: .5, dir: .75 }, ALVOS = "#menu a,.obra,.indice a,.q";
-let alvo = null, pos = null, anda = 0;
-const ladoDe = e => { const id = e.dataset.id || e.dataset.s || atual, p = porId(id); return p ? lado(p) : id === "criacao" ? "dir" : id === "danca" ? "esq" : "meio"; };
-function escolhe() {
-  if (alvo?.isConnected) return alvo;
-  const l = [...m.querySelectorAll(".obra,.q,.indice a")], meio = innerHeight * .45;
-  const d = e => { const r = e.getBoundingClientRect(); return r.top > meio ? r.top - meio : r.bottom < meio ? meio - r.bottom : 0; };
-  return l.length ? l.reduce((a, b) => d(b) < d(a) ? b : a) : m.querySelector("h1");
-}
-function passo() {
-  const e = escolhe(); if (!e) return void (anda = 0);
-  const r = (e.querySelector(".ve,.im,#menu b,.d") || e).getBoundingClientRect(), f = { x: LADOS[ladoDe(e)] * pauta.clientWidth, y: r.top, h: Math.max(18, r.height) };
-  const k = calmo || !pos ? 1 : .16; pos ??= { ...f }; let falta = 0;
-  for (const c in f) { pos[c] += (f[c] - pos[c]) * k; falta = Math.max(falta, Math.abs(f[c] - pos[c])); }
-  if (falta < .3) pos = { ...f };
-  marca.style.transform = `translate(${pos.x}px,${pos.y}px) scaleY(${pos.h / 100})`;
-  anda = falta < .3 ? 0 : requestAnimationFrame(passo);
-}
-const move = () => { anda ||= requestAnimationFrame(passo); };
-m.addEventListener("pointerover", e => { if (e.pointerType === "mouse") { alvo = e.target.closest(ALVOS); move(); } });
-m.addEventListener("pointerleave", () => { alvo = null; move(); });
-m.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { alvo = e.target.closest(ALVOS); move(); } });
-addEventListener("scroll", () => { alvo = null; move(); }, { passive: true });
-document.addEventListener("load", move, true);
-new ResizeObserver(move).observe(m);
-
 const valida = r => porId(r) || SECOES.includes(r) ? r : "";
 const alturas = {}; let atual = null;
 function desenha(r) {
   moldura(r);
-  const p = porId(r); alvo = null;
+  const p = porId(r);
   document.body.dataset.lado = !r ? "inicio" : r === "sobre" || r === "contacto" ? "meio" : (p ? p.grupo : r) === "danca" ? "esq" : "dir";
   p ? projeto(p) : r === "criacao" || r === "danca" ? lista(r) : r === "arquivo" ? arquivo() : r === "sobre" ? sobre() : r === "contacto" ? contacto() : entrada();
-  move();
 }
 function mostra() {
   const r = valida(rota()), antes = atual; if (r === antes) return; atual = r; desenha(r);
