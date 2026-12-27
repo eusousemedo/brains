@@ -19,3 +19,11 @@ Only `id`, `titulo`, `ano` and `grupo` are required. The site places the project
 Small copies in `media/p/` (640 px wide, same file name) are optional and make the pages load faster.
 
 To view it locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Site no ar
+
+- https://beaatitudes.com (e `www`), alojado no Cloudflare com o nome `beatitude`.
+- `wrangler.jsonc` tem a configuração; `.assetsignore` diz o que não vai para o ar (propostas antigas, notas).
+- `servidor/video.js` responde aos pedidos parciais de vídeo, sem os quais o iPhone e o Safari não os tocam.
+- Cada vídeo tem de ter menos de 25 MB.
+- Para atualizar, dentro desta pasta: `npx wrangler deploy`.

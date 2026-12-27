@@ -1,0 +1,7 @@
+{
+  // Site estático. O único código no servidor é servidor/video.js, para os vídeos tocarem no iPhone e no Safari.
+  "name": "beatitude",
+  "main": "servidor/video.js",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/media/v/*"] }
+}
